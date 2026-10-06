@@ -46,7 +46,7 @@ export const PACKAGES = [
       },
     },
   },
-  { slug: "toranpu", group: "Games", line: "Ten card games with computer players.", name: "Toranpu", jp: "トランプ", surface: { width: 620, selector: ".table", css: "#seats, #piles, .moves { display: none !important; }" } },
+  { slug: "toranpu", group: "Games", line: "Eleven card games with computer players.", name: "Toranpu", jp: "トランプ", surface: { width: 620, selector: ".table", css: "#seats, #piles, .moves { display: none !important; }" } },
   { slug: "hitotsu", group: "Games", line: "The colour-card shedding game, for two to eight.", name: "Hitotsu", jp: "一つ", surface: { width: 620, selector: "#table" } },
   {
     slug: "narabe", group: "Games", line: "One rules engine for forty-eight board games.", name: "Narabe", jp: "並べ",
@@ -63,6 +63,16 @@ export const PACKAGES = [
   { slug: "sugoroku", group: "Games", line: "Backgammon and its relatives, with the doubling cube.", name: "Sugoroku", jp: "双六", surface: { selector: ".sgp-board" } },
   { slug: "domino", group: "Games", line: "Dominoes, and Mexican Train for two to eight.", name: "Domino", jp: "ドミノ", surface: { width: 620, selector: ".table", css: ".train:nth-child(2), .train:nth-child(3), .train:nth-child(4), .table-top, .news, .moves { display: none !important; }" } },
   { slug: "jarajara", group: "Games", line: "Mahjong tiles, and the matching solitaire Awase.", name: "Jarajara", jp: "ジャラジャラ", surface: { selector: "#game" } },
+  {
+    slug: "gunjin", group: "Games", line: "Five hidden-rank games for one device.", name: "Gunjin", jp: "軍人",
+    surface: {
+      width: 620, selector: ".gj-board",
+      async prep(page) {
+        // lay the nine pieces of the setup along the home row
+        for (let x = 1; x <= 9; x++) await page.locator(`.gj-cell[aria-label="${x}, 9"]`).click();
+      },
+    },
+  },
   {
     slug: "tsunagi", group: "Puzzles", line: "Join the pairs with lines. Every level has one answer.", name: "Tsunagi", jp: "繋ぎ",
     surface: {
@@ -90,6 +100,29 @@ export const PACKAGES = [
       },
     },
   },
+  {
+    slug: "jirai", group: "Puzzles", line: "Minesweeper that never makes you guess.", name: "Jirai", jp: "地雷",
+    surface: {
+      selector: ".jr-board",
+      async prep(page) {
+        // open the middle of the field: the first reveal deals it
+        await page.locator('.jr-cell[data-cell="40"]').click();
+        await page.waitForTimeout(800);
+      },
+    },
+  },
+  { slug: "tobiishi", group: "Puzzles", line: "Peg solitaire on nine boards.", name: "Tobiishi", jp: "飛び石", surface: { width: 620, selector: ".tobiishi .board" } },
+  {
+    slug: "karakuri", group: "Puzzles", line: "Eight small puzzle games.", name: "Karakuri", jp: "からくり",
+    surface: {
+      width: 620, selector: "#board",
+      async prep(page) {
+        await click(page, "Tube Sort");
+        await page.waitForTimeout(500);
+      },
+    },
+  },
+  { slug: "houseki", group: "Puzzles", line: "Gem and stone matching puzzles.", name: "Houseki", jp: "宝石", surface: { width: 620, selector: ".game-screen" } },
   { slug: "kyuubu", group: "Puzzles", line: "A turning cube from 2×2 to 7×7.", name: "Kyuubu", jp: "キューブ", surface: { selector: "#stage" } },
   {
     slug: "kotoba", group: "Words and Japanese", line: "Word lists in English, French, German and Japanese.", name: "Kotoba", jp: "言葉",
@@ -109,6 +142,20 @@ export const PACKAGES = [
       },
     },
   },
+  { slug: "bushu", group: "Words and Japanese", line: "Find a kanji by the parts it is made of.", name: "Bushu", jp: "部首", surface: {
+      width: 1000, opaque: true,
+      // the grid of parts, with two chosen: the rest are dimmed, and what still fits stays lit
+      async clip(page) {
+        const grid = await page.locator(".bp-grid:visible").first().boundingBox();
+        return { x: grid.x - 6, y: grid.y + 2, width: grid.width + 12, height: 262 };
+      },
+      async prep(page) {
+        await page.locator(".bp-tile", { hasText: /^氵$/ }).first().click();
+        await page.locator(".bp-tile", { hasText: /^口$/ }).first().click();
+        await page.waitForTimeout(400);
+      },
+    } },
+  { slug: "hikidashi", group: "Words and Japanese", line: "A drawer of small Japanese text tools.", name: "Hikidashi", jp: "引き出し", surface: { width: 620, selector: "#wareki", opaque: true } },
   {
     slug: "kumimoji", group: "Words and Japanese", line: "The crossword tile race, in English and Japanese kana.", name: "Kumimoji", jp: "組み文字",
     surface: {
@@ -126,6 +173,7 @@ export const PACKAGES = [
       },
     },
   },
+  { slug: "chizu", group: "Maps, dice and seeds", line: "Maps of the world and its countries.", name: "Chizu", jp: "地図", surface: { width: 620, selector: "#board" } },
   { slug: "tenka", group: "Maps, dice and seeds", line: "World conquest on a map of the real world.", name: "Tenka", jp: "天下", surface: { selector: ".tk-board" } },
   { slug: "korokoro", group: "Maps, dice and seeds", line: "Dice, with the exact odds of every throw.", name: "Korokoro", jp: "コロコロ", surface: { width: 620, selector: ".kk-felt", css: ".kk-mute, .kk-felt::before, .kk-felt::after, .kk-tray::before, .kk-tray::after { display: none !important; }" } },
   { slug: "tane", group: "Maps, dice and seeds", line: "Seeded random numbers: the same on every device.", name: "Tane", jp: "種", surface: { width: 620, selector: ".seed-box" } },
