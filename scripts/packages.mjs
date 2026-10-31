@@ -73,6 +73,7 @@ export const PACKAGES = [
       },
     },
   },
+  { slug: "tenka", group: "Games", line: "World conquest on a map of the real world.", name: "Tenka", jp: "天下", surface: { selector: ".tk-board" } },
   {
     slug: "tsunagi", group: "Puzzles", line: "Join the pairs with lines. Every level has one answer.", name: "Tsunagi", jp: "繋ぎ",
     surface: {
@@ -173,8 +174,25 @@ export const PACKAGES = [
       },
     },
   },
-  { slug: "chizu", group: "Maps, dice and seeds", line: "Maps of the world and its countries.", name: "Chizu", jp: "地図", surface: { width: 620, selector: "#board" } },
-  { slug: "tenka", group: "Maps, dice and seeds", line: "World conquest on a map of the real world.", name: "Tenka", jp: "天下", surface: { selector: ".tk-board" } },
-  { slug: "korokoro", group: "Maps, dice and seeds", line: "Dice, with the exact odds of every throw.", name: "Korokoro", jp: "コロコロ", surface: { width: 620, selector: ".kk-felt", css: ".kk-mute, .kk-felt::before, .kk-felt::after, .kk-tray::before, .kk-tray::after { display: none !important; }" } },
-  { slug: "tane", group: "Maps, dice and seeds", line: "Seeded random numbers: the same on every device.", name: "Tane", jp: "種", surface: { width: 620, selector: ".seed-box" } },
+  { slug: "chizu", group: "Maps and places", line: "Maps of the world and its countries.", name: "Chizu", jp: "地図", surface: { width: 620, selector: "#board" } },
+  {
+    slug: "hata", group: "Maps and places", line: "The flags of every country and many regions.", name: "Hata", jp: "旗",
+    surface: {
+      selector: "#grid",
+      // twelve flags without their captions, chosen so the card is not the start of the alphabet
+      css: `#grid li:not(:has(${["JP", "CA", "BR", "GB", "DE", "KR", "ZA", "SE", "CH", "US", "IN", "NO"].map((c) => `[data-code="${c}"]`).join(",")})) { display: none !important; }
+        #grid { grid-template-columns: repeat(4, 1fr) !important; } #grid .label { display: none !important; }
+        #grid .tile, .fam-panel, .fam-panels { background: none !important; border: 0 !important; box-shadow: none !important; }`,
+    },
+  },
+  { slug: "kuni", group: "Maps and places", line: "Every country and region, by code or by name.", name: "Kuni", jp: "国", surface: { selector: "#find-answer", opaque: true } },
+  { slug: "address-plus", group: "Maps and places", line: "Parse, check and compare postal addresses.", name: "address-plus", jp: "アドレスプラス", surface: { selector: "#parse-answer", opaque: true } },
+  { slug: "taisen-brackets", group: "Sports", line: "Knockout brackets for any sport, as SVG.", name: "Taisen Brackets", jp: "対戦", surface: { selector: "#stage" } },
+  { slug: "kyogijo-stadiums", group: "Sports", line: "Every sport's surface, drawn to scale.", name: "Kyogijo Stadiums", jp: "競技場", surface: { selector: "#felt" } },
+  { slug: "dougu-sports", group: "Sports", line: "Balls, gear, trophies and crests, as SVG.", name: "Dougu Sports", jp: "道具", surface: { selector: "#case", css: "#case { display: flex !important; gap: 0 !important; width: max-content; } #case .case-play { display: none !important; } #case li, #case .case-stage { background: none !important; border: 0 !important; box-shadow: none !important; } #case .case-stage svg { width: 170px !important; height: 170px !important; } #case li { width: 170px !important; }" } },
+  { slug: "senshu-jerseys", group: "Sports", line: "Jerseys, caps and helmets, front and back.", name: "Senshu Jerseys", jp: "選手", surface: { selector: "#stage", css: "#stage { background: none !important; border: 0 !important; box-shadow: none !important; }" } },
+  { slug: "meigen-sports", group: "Sports", line: "Sports quotes and dates, checked to source.", name: "Meigen Sports", jp: "名言", surface: { width: 520, selector: ".today-panel", opaque: true, css: ".today-options, .today-main > :not(#today-facts):not(:first-child), #today-facts .tags { display: none !important; }" } },
+  { slug: "korokoro", group: "Dice, seeds and machines", line: "Dice, with the exact odds of every throw.", name: "Korokoro", jp: "コロコロ", surface: { width: 620, selector: ".kk-felt", css: ".kk-mute, .kk-felt::before, .kk-felt::after, .kk-tray::before, .kk-tray::after { display: none !important; }" } },
+  { slug: "tane", group: "Dice, seeds and machines", line: "Seeded random numbers: the same on every device.", name: "Tane", jp: "種", surface: { width: 620, selector: ".seed-box" } },
+  { slug: "hako-devices", group: "Dice, seeds and machines", line: "Computers as line drawings and in 3D.", name: "Hako Devices", jp: "箱", surface: { selector: "#hero" } },
 ];

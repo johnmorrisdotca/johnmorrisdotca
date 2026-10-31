@@ -31,7 +31,7 @@ const browser = await chromium.launch();
 for (const pkg of PACKAGES) {
   if (!pkg.surface) continue;
   if (only.length && !only.includes(pkg.slug)) continue;
-  const page = await browser.newPage({ viewport: { width: pkg.surface.width ?? 1280, height: pkg.surface.height ?? 900 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: pkg.surface.width ?? 1280, height: pkg.surface.height ?? 900 }, deviceScaleFactor: 2, bypassCSP: true });
   await page.goto(pkg.url ?? `https://johnmorrisdotca.github.io/${pkg.slug}/`, { waitUntil: "networkidle" });
   await page.waitForTimeout(800);
   if (pkg.surface.prep) await pkg.surface.prep(page);
