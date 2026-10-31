@@ -2,10 +2,10 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="banner/banner-narrow-dark.png">
   <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="banner/banner-narrow-light.png">
   <source media="(prefers-color-scheme: dark)" srcset="banner/banner-dark.png">
-  <img src="banner/banner-light.png" alt="Games, puzzles and tools for the web. Small open-source packages with no dependencies, each with a demo you can play, in English and Japanese." width="100%">
+  <img src="banner/banner-light.png" alt="Games, puzzles, words, maps and sports for the web. Small open-source packages, each with a demo to try, nearly all with no dependencies and in English and Japanese." width="100%">
 </picture>
 
-Click a picture to play its demo. Each package installs from npm as `@johnmorrisdotca/<name>`, and its README says what its Japanese name means. They are the games and tools of [itsutsu.com](https://itsutsu.com), taken out so anyone can use them.
+Click a picture to open its demo. Each package installs from npm as `@johnmorrisdotca/<name>`, and its README says what its Japanese name means. Many are the games and tools of [itsutsu.com](https://itsutsu.com), taken out so anyone can use them; the rest are made the same way.
 
 ## The site
 
@@ -25,9 +25,10 @@ Click a picture to play its demo. Each package installs from npm as `@johnmorris
 &ensp;<a href="https://johnmorrisdotca.github.io/domino/"><img src="cards/domino.jpg" width="268" alt="Domino ドミノ: Dominoes, and Mexican Train for two to eight. Open the demo."></a>
 &ensp;<a href="https://johnmorrisdotca.github.io/jarajara/"><img src="cards/jarajara.jpg" width="268" alt="Jarajara ジャラジャラ: Mahjong tiles, and the matching solitaire Awase. Open the demo."></a>
 &ensp;<a href="https://johnmorrisdotca.github.io/gunjin/"><img src="cards/gunjin.jpg" width="268" alt="Gunjin 軍人: Five hidden-rank games for one device. Open the demo."></a>
+&ensp;<a href="https://johnmorrisdotca.github.io/tenka/"><img src="cards/tenka.jpg" width="268" alt="Tenka 天下: World conquest on a map of the real world. Open the demo."></a>
 </p>
 
-<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/toranpu">Toranpu</a> · <a href="https://github.com/johnmorrisdotca/hitotsu">Hitotsu</a> · <a href="https://github.com/johnmorrisdotca/narabe">Narabe</a> · <a href="https://github.com/johnmorrisdotca/sugoroku">Sugoroku</a> · <a href="https://github.com/johnmorrisdotca/domino">Domino</a> · <a href="https://github.com/johnmorrisdotca/jarajara">Jarajara</a> · <a href="https://github.com/johnmorrisdotca/gunjin">Gunjin</a></sub></p>
+<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/toranpu">Toranpu</a> · <a href="https://github.com/johnmorrisdotca/hitotsu">Hitotsu</a> · <a href="https://github.com/johnmorrisdotca/narabe">Narabe</a> · <a href="https://github.com/johnmorrisdotca/sugoroku">Sugoroku</a> · <a href="https://github.com/johnmorrisdotca/domino">Domino</a> · <a href="https://github.com/johnmorrisdotca/jarajara">Jarajara</a> · <a href="https://github.com/johnmorrisdotca/gunjin">Gunjin</a> · <a href="https://github.com/johnmorrisdotca/tenka">Tenka</a></sub></p>
 
 ## Puzzles
 
@@ -56,20 +57,42 @@ Click a picture to play its demo. Each package installs from npm as `@johnmorris
 
 <p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/kotoba">Kotoba</a> · <a href="https://github.com/johnmorrisdotca/bushu">Bushu</a> · <a href="https://github.com/johnmorrisdotca/hikidashi">Hikidashi</a> · <a href="https://github.com/johnmorrisdotca/kumimoji">Kumimoji</a></sub></p>
 
-## Maps, dice and seeds
+## Maps and places
 
 <p align="center">
 <a href="https://johnmorrisdotca.github.io/chizu/"><img src="cards/chizu.jpg" width="268" alt="Chizu 地図: Maps of the world and its countries. Open the demo."></a>
-&ensp;<a href="https://johnmorrisdotca.github.io/tenka/"><img src="cards/tenka.jpg" width="268" alt="Tenka 天下: World conquest on a map of the real world. Open the demo."></a>
-&ensp;<a href="https://johnmorrisdotca.github.io/korokoro/"><img src="cards/korokoro.jpg" width="268" alt="Korokoro コロコロ: Dice, with the exact odds of every throw. Open the demo."></a>
-&ensp;<a href="https://johnmorrisdotca.github.io/tane/"><img src="cards/tane.jpg" width="268" alt="Tane 種: Seeded random numbers: the same on every device. Open the demo."></a>
+&ensp;<a href="https://johnmorrisdotca.github.io/hata/"><img src="cards/hata.jpg" width="268" alt="Hata 旗: The flags of every country and many regions. Open the demo."></a>
+&ensp;<a href="https://johnmorrisdotca.github.io/kuni/"><img src="cards/kuni.jpg" width="268" alt="Kuni 国: Every country and region, by code or by name. Open the demo."></a>
+&ensp;<a href="https://johnmorrisdotca.github.io/address-plus/"><img src="cards/address-plus.jpg" width="268" alt="address-plus アドレスプラス: Parse, check and compare postal addresses. Open the demo."></a>
 </p>
 
-<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/chizu">Chizu</a> · <a href="https://github.com/johnmorrisdotca/tenka">Tenka</a> · <a href="https://github.com/johnmorrisdotca/korokoro">Korokoro</a> · <a href="https://github.com/johnmorrisdotca/tane">Tane</a></sub></p>
+<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/chizu">Chizu</a> · <a href="https://github.com/johnmorrisdotca/hata">Hata</a> · <a href="https://github.com/johnmorrisdotca/kuni">Kuni</a> · <a href="https://github.com/johnmorrisdotca/address-plus">address-plus</a></sub></p>
+
+## Sports
+
+<p align="center">
+<a href="https://johnmorrisdotca.github.io/taisen-brackets/"><img src="cards/taisen-brackets.jpg" width="268" alt="Taisen Brackets 対戦: Knockout brackets for any sport, as SVG. Open the demo."></a>
+&ensp;<a href="https://johnmorrisdotca.github.io/kyogijo-stadiums/"><img src="cards/kyogijo-stadiums.jpg" width="268" alt="Kyogijo Stadiums 競技場: Every sport's surface, drawn to scale. Open the demo."></a>
+&ensp;<a href="https://johnmorrisdotca.github.io/dougu-sports/"><img src="cards/dougu-sports.jpg" width="268" alt="Dougu Sports 道具: Balls, gear, trophies and crests, as SVG. Open the demo."></a>
+&ensp;<a href="https://johnmorrisdotca.github.io/senshu-jerseys/"><img src="cards/senshu-jerseys.jpg" width="268" alt="Senshu Jerseys 選手: Jerseys, caps and helmets, front and back. Open the demo."></a>
+&ensp;<a href="https://johnmorrisdotca.github.io/meigen-sports/"><img src="cards/meigen-sports.jpg" width="268" alt="Meigen Sports 名言: Sports quotes and dates, checked to source. Open the demo."></a>
+</p>
+
+<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/taisen-brackets">Taisen Brackets</a> · <a href="https://github.com/johnmorrisdotca/kyogijo-stadiums">Kyogijo Stadiums</a> · <a href="https://github.com/johnmorrisdotca/dougu-sports">Dougu Sports</a> · <a href="https://github.com/johnmorrisdotca/senshu-jerseys">Senshu Jerseys</a> · <a href="https://github.com/johnmorrisdotca/meigen-sports">Meigen Sports</a></sub></p>
+
+## Dice, seeds and machines
+
+<p align="center">
+<a href="https://johnmorrisdotca.github.io/korokoro/"><img src="cards/korokoro.jpg" width="268" alt="Korokoro コロコロ: Dice, with the exact odds of every throw. Open the demo."></a>
+&ensp;<a href="https://johnmorrisdotca.github.io/tane/"><img src="cards/tane.jpg" width="268" alt="Tane 種: Seeded random numbers: the same on every device. Open the demo."></a>
+&ensp;<a href="https://johnmorrisdotca.github.io/hako-devices/"><img src="cards/hako-devices.jpg" width="268" alt="Hako Devices 箱: Computers as line drawings and in 3D. Open the demo."></a>
+</p>
+
+<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/korokoro">Korokoro</a> · <a href="https://github.com/johnmorrisdotca/tane">Tane</a> · <a href="https://github.com/johnmorrisdotca/hako-devices">Hako Devices</a></sub></p>
 
 ## Under the hood
 
-Rules are pure: every move makes a new state and changes nothing it was given, so a game can be saved as text, replayed, and checked on a server. Deals are seeded: the same seed gives the same game in every browser. All of it is MIT licensed.
+Rules are pure: every move makes a new state and changes nothing it was given, so a game can be saved as text, replayed, and checked on a server. Deals are seeded: the same seed gives the same game in every browser. The code is MIT licensed; data from elsewhere keeps its own licence, stated in its package.
 
 Also here: [SumiLabu](https://github.com/johnmorrisdotca/sumilabu), MicroPython firmware and a telemetry dashboard for e-ink clocks.
 

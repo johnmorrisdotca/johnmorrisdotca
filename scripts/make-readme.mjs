@@ -34,15 +34,15 @@ const readme = `<picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="banner/banner-narrow-dark.png">
   <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="banner/banner-narrow-light.png">
   <source media="(prefers-color-scheme: dark)" srcset="banner/banner-dark.png">
-  <img src="banner/banner-light.png" alt="Games, puzzles and tools for the web. Small open-source packages with no dependencies, each with a demo you can play, in English and Japanese." width="100%">
+  <img src="banner/banner-light.png" alt="Games, puzzles, words, maps and sports for the web. Small open-source packages, each with a demo to try, nearly all with no dependencies and in English and Japanese." width="100%">
 </picture>
 
-Click a picture to play its demo. Each package installs from npm as \`@johnmorrisdotca/<name>\`, and its README says what its Japanese name means. They are the games and tools of [itsutsu.com](https://itsutsu.com), taken out so anyone can use them.
+Click a picture to open its demo. Each package installs from npm as \`@johnmorrisdotca/<name>\`, and its README says what its Japanese name means. Many are the games and tools of [itsutsu.com](https://itsutsu.com), taken out so anyone can use them; the rest are made the same way.
 
 ${groups.map(section).join("\n")}
 ## Under the hood
 
-Rules are pure: every move makes a new state and changes nothing it was given, so a game can be saved as text, replayed, and checked on a server. Deals are seeded: the same seed gives the same game in every browser. All of it is MIT licensed.
+Rules are pure: every move makes a new state and changes nothing it was given, so a game can be saved as text, replayed, and checked on a server. Deals are seeded: the same seed gives the same game in every browser. The code is MIT licensed; data from elsewhere keeps its own licence, stated in its package.
 
 Also here: [SumiLabu](${gh}/sumilabu), MicroPython firmware and a telemetry dashboard for e-ink clocks.
 
