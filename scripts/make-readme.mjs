@@ -7,14 +7,14 @@ import { PACKAGES } from "./packages.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const gh = "https://github.com/johnmorrisdotca";
 const pages = "https://johnmorrisdotca.github.io";
-const repoOf = (p) => `${gh}/${p.slug}`;
+const repoOf = (p) => p.repo ?? `${gh}/${p.slug}`;
 const urlOf = (p) => (p.noDemo ? repoOf(p) : (p.url ?? `${pages}/${p.slug}/`));
 
 // Pictures are inline, not in a table: GitHub draws table borders and stripes, and a
 // fixed width lets three sit in a row on a desk and one on a phone.
 const SIZE = 268;
 const picture = (p) => {
-  const img = `<img src="cards/${p.slug}.jpg" width="${SIZE}" alt="${p.name}${p.jp ? ` ${p.jp}` : ""}: ${p.line}${p.noLink ? "" : p.noDemo ? " Open its code." : " Open the demo."}">`;
+  const img = `<img src="cards/${p.slug}.jpg" width="${SIZE}" alt="${p.name}${p.jp ? ` ${p.jp}` : ""}: ${p.line}${p.noLink ? "" : p.noDemo ? " Open its code." : p.url && !p.repo ? " Open the site." : " Open the demo."}">`;
   return p.noLink ? img : `<a href="${urlOf(p)}">${img}</a>`;
 };
 
@@ -25,7 +25,7 @@ const NOTES = {
   "Money and predictions": `KamoKamo is built on ${list(uses("kinshu", "hata", "kuni", "kazoku-ui"))}; Kane Money on ${list(uses("kinshu", "hata", "kuni", "chizu"))}.`,
 };
 
-const GROUPS = ["Games", "Puzzles", "Dice and seeds", "Japanese utilities", "Japanese design and crests", "World and maps", "Money and predictions", "Space", "Sports", "Pictures and UI", "Fonts"];
+const GROUPS = ["Games", "Puzzles", "Dice and seeds", "Japanese utilities", "Japanese design and crests", "World and maps", "Money and predictions", "Space", "Sports", "Pictures and UI", "Developer tools", "Fonts"];
 const stray = PACKAGES.find((p) => !GROUPS.includes(p.group));
 if (stray) throw new Error(`${stray.slug} is in no section`);
 
@@ -56,7 +56,7 @@ const readme = `<picture>
   <img src="banner/banner-light.png" alt="Open-source packages for the web. Games, Japanese, maps, space, sports, money and fonts." width="100%">
 </picture>
 
-Small open-source packages for the web: games and puzzles, Japanese language tools and family crests, maps, space, sports, money, pictures and fonts. Click a picture to open its demo or site; one with no demo opens its code, and an app not yet released has no link. Most packages install from npm as \`@johnmorrisdotca/<name>\` (the fonts are not on npm yet). Many have Japanese names, and each README says what its name means. Some of the games are played on [itsutsu.com](https://itsutsu.com).
+Small open-source packages for the web: games and puzzles, Japanese language tools and family crests, maps, space, sports, money, pictures, developer tools and fonts. Click a picture to open its demo or site; one with no demo opens its code, and an app not yet released has no link. Most packages install from npm as \`@johnmorrisdotca/<name>\` (Kamon Font is not on npm yet). Many have Japanese names, and each README says what its name means. Some of the games are played on [itsutsu.com](https://itsutsu.com).
 
 ${GROUPS.map(section).join("\n")}
 ## Under the hood

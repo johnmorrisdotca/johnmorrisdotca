@@ -125,7 +125,7 @@ export const PACKAGES = [
     },
   },
   { slug: "suido", group: "Puzzles", line: "Turn the pipes until the water reaches every drain.", name: "Suido", jp: "水道", surface: { selector: "#board svg" } },
-  { slug: "kazu", group: "Puzzles", line: "Sudoku and other number puzzles.", name: "Kazu", jp: "数", surface: { selector: ".kzp-box" } },
+  { slug: "kazu", group: "Puzzles", line: "Sudoku and other grid logic puzzles.", name: "Kazu", jp: "数", surface: { selector: ".kzp-box" } },
   {
     slug: "meikyuu", group: "Puzzles", line: "Mazes in every shape.", name: "Meikyuu", jp: "迷宮",
     surface: {
@@ -138,7 +138,7 @@ export const PACKAGES = [
     },
   },
   {
-    slug: "jirai", group: "Puzzles", line: "Minesweeper that never makes you guess.", name: "Jirai", jp: "地雷",
+    slug: "jirai", group: "Puzzles", line: "Minesweeper with no-guess boards.", name: "Jirai", jp: "地雷",
     surface: {
       opaque: true,
       clip: (page) => around(page, '.jr-cell[data-cell="20"]', '.jr-cell[data-cell="70"]'),
@@ -212,7 +212,7 @@ export const PACKAGES = [
         return { x: b.x, y: b.y, width: (b.width * 2) / 3, height: 205 };
       } } },
   {
-    slug: "kotoba", group: "Japanese utilities", line: "Word lists in English, French, German and Japanese.", name: "Kotoba", jp: "言葉",
+    slug: "kotoba", group: "Games", line: "Word games in English, French, German and Japanese.", name: "Kotoba", jp: "言葉",
     surface: {
       width: 560,
       // just the grid of guesses, a little loose
@@ -288,7 +288,7 @@ export const PACKAGES = [
     // a copy of the app's own screenshot, since its repository is private
     surface: { width: 1100, height: 800, opaque: true, selector: "#s", html: `<style>body { margin: 0; } img { display: block; }</style><img id="s" src="data:image/png;base64,${readFileSync(new URL("../assets/kane-money.png", import.meta.url), "base64")}">` },
   },
-  { slug: "chikyu-earth", group: "Space", line: "A line-drawn globe that turns like the Earth.", name: "Chikyu Earth", jp: "地球", surface: { selector: "#earth" } },
+  { slug: "chikyu-earth", group: "Space", line: "A globe that turns like the Earth.", name: "Chikyu Earth", jp: "地球", surface: { selector: "#earth" } },
   { slug: "wakusei-planets", group: "Space", line: "The Sun, planets and moons, drawn or mapped.", name: "Wakusei Planets", jp: "惑星", surface: { selector: "#main", async prep(page) {
         await page.getByRole("button", { name: "Line", exact: true }).first().click();
         await page.waitForTimeout(1500);
@@ -299,10 +299,10 @@ export const PACKAGES = [
         await page.waitForTimeout(2000);
       } } },
   { slug: "taisen-brackets", group: "Sports", line: "Knockout brackets for any sport, as SVG.", name: "Taisen Brackets", jp: "対戦", surface: { selector: "#stage" } },
-  { slug: "kyogijo-stadiums", group: "Sports", line: "Every sport's surface, drawn to scale.", name: "Kyogijo Stadiums", jp: "競技場", surface: { selector: "#felt" } },
+  { slug: "kyogijo-stadiums", group: "Sports", line: "Fields, rinks, courts and ballparks, to scale.", name: "Kyogijo Stadiums", jp: "競技場", surface: { selector: "#felt" } },
   { slug: "dougu-sports", group: "Sports", line: "Balls, gear, trophies and crests, as SVG.", name: "Dougu Sports", jp: "道具", surface: { selector: "#case", css: "#case { display: flex !important; gap: 0 !important; width: max-content; } #case .case-play { display: none !important; } #case li, #case .case-stage { background: none !important; border: 0 !important; box-shadow: none !important; } #case .case-stage svg { width: 170px !important; height: 170px !important; } #case li { width: 170px !important; }" } },
   { slug: "senshu-jerseys", group: "Sports", line: "Jerseys, caps and helmets, front and back.", name: "Senshu Jerseys", jp: "選手", surface: { selector: "#stage", css: "#stage { background: none !important; border: 0 !important; box-shadow: none !important; }" } },
-  { slug: "meigen-sports", group: "Sports", line: "Sports quotes and dates, checked to source.", name: "Meigen Sports", jp: "名言", surface: { width: 520, selector: ".today-panel", opaque: true, css: ".today-options, .today-main > :not(#today-facts):not(:first-child), #today-facts .tags { display: none !important; }" } },
+  { slug: "meigen-sports", group: "Sports", line: "Sports quotes and on-this-day history, sourced.", name: "Meigen Sports", jp: "名言", surface: { width: 520, selector: ".today-panel", opaque: true, css: ".today-options, .today-main > :not(#today-facts):not(:first-child), #today-facts .tags { display: none !important; }" } },
   { slug: "korokoro", group: "Dice and seeds", line: "Dice, with the exact odds of every throw.", name: "Korokoro", jp: "コロコロ", surface: { width: 620, selector: ".kk-felt", css: ".kk-mute, .kk-felt::before, .kk-felt::after, .kk-tray::before, .kk-tray::after { display: none !important; }" } },
   { slug: "tane", group: "Dice and seeds", line: "Seeded random numbers: the same on every device.", name: "Tane", jp: "種", surface: { width: 620, selector: ".seed-box" } },
   { slug: "koyomi-calendars", group: "Pictures and UI", line: "Calendar pages, drawn as SVG.", name: "Koyomi Calendars", jp: "暦", surface: { opaque: true, async clip(page) {
@@ -313,11 +313,29 @@ export const PACKAGES = [
   { slug: "fuda-cards", group: "Pictures and UI", line: "Card frames with foil, stacks and wear.", name: "Fuda Cards", jp: "札", surface: { selector: "#card" } },
   { slug: "kazoku-ui", group: "Pictures and UI", line: "The interface parts these packages share.", name: "Kazoku UI", jp: "家族", surface: { width: 440, selector: "#controls", opaque: true } },
   {
-    slug: "michroma-jp", group: "Fonts", line: "A wide display font with Latin and kana.", name: "Microma JP", noDemo: true,
+    slug: "sumilabu-client", group: "Developer tools", line: "A typed client for the SumiLabu ticket board.", name: "SumiLabu Client", jp: "スミラブ・クライアント", jpSize: 19,
+    // the README's own example: a claim the board refuses, and the reason it gives
+    surface: { selector: "#s", html: `<style>body { margin: 0; } #s { display: inline-block; padding: 26px 28px; border-radius: 14px; background: ${TOKENS.ink}; color: ${TOKENS.ivory}; font: 24px/1.9 ui-monospace, Menlo, monospace; white-space: pre; } b { color: #e8a15c; } i { font-style: normal; color: #9ccfae; }</style><div id="s">await board.<i>claim</i>("MY-APP-12", "Ann")
+{ ok: <b>false</b>, reason: <b>"held"</b> }
+<b>MY-APP-12 is held by Ben.</b></div>` },
+  },
+  {
+    slug: "rest-in-pieces", group: "Developer tools", line: "Fake REST API data, real places, error drills.", name: "REST in Pieces",
+    repo: "https://github.com/spxis/rest-in-pieces", url: "https://spxis.github.io/rest-in-pieces/",
+    // the people in the package's own thumbnail
+    surface: { opaque: true, selector: "#s", html: `<style>body { margin: 0; } #s { width: 440px; height: 248px; overflow: hidden; border-radius: 14px; } img { display: block; margin: -50px 0 0 -228px; }</style><div id="s"><img src="https://raw.githubusercontent.com/spxis/rest-in-pieces/main/docs/images/thumbnail.png"></div>` },
+  },
+  {
+    slug: "michroma-jp", group: "Fonts", line: "A wide display font with Latin and kana.", name: "Microma JP", jp: "ミクロマ",
     surface: { selector: "#s", html: `<style>
       @font-face { font-family: M; src: url(${raw}/michroma-jp/main/fonts/MicromaJP-Regular.woff2); }
       body { margin: 0; } #s { display: inline-block; padding: 12px; font: 62px/1.5 M; color: ${TOKENS.ivory}; text-align: center; white-space: nowrap; }
     </style><div id="s">HORIZON<br>ホライズン<br>わくせい 0123</div>` },
+  },
+  {
+    slug: "asanova", group: "Fonts", line: "Single-case display lettering, Latin and kana.", name: "Asanova", jp: "アサノヴァ", noDemo: true,
+    // the Regular block of the package's own weight specimen
+    surface: { opaque: true, selector: "#s", html: `<style>body { margin: 0; } #s { width: 712px; height: 264px; overflow: hidden; border-radius: 14px; } img { display: block; width: 1200px; margin: -142px 0 0 -44px; }</style><div id="s"><img src="${raw}/asanova/v1.0.0/specimens/Asanova-Weights.png"></div>` },
   },
   {
     slug: "kamon-font", group: "Fonts", line: "Japanese family crests as a font.", name: "Kamon Font", jp: "家紋フォント", noDemo: true,
