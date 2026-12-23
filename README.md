@@ -79,7 +79,7 @@ Click a picture to open its demo; one with no demo opens its code, and an app no
 <p align="center">
 <a href="https://kamokamo.app/"><img src="cards/kamokamo.jpg" width="268" alt="KamoKamo カモカモ: Play-money prediction markets and stocks. Private beta. Open the demo."></a>
 &ensp;<a href="https://github.com/johnmorrisdotca/kinshu"><img src="cards/kinshu.jpg" width="268" alt="Kinshu 金種: Currencies, cash and where each is used. Open its code."></a>
-&ensp;<img src="cards/kane-money.jpg" width="268" alt="Kane Money カネマネー: A currency converter for Mac, not yet released.">
+&ensp;<img src="cards/kane-money.jpg" width="268" alt="Kane Money 金: A currency converter for Mac, not yet released.">
 </p>
 
 <p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/kinshu">Kinshu</a></sub></p>
@@ -132,7 +132,5 @@ Click a picture to open its demo; one with no demo opens its code, and an app no
 ## Under the hood
 
 Rules are pure: every move makes a new state and changes nothing it was given, so a game can be saved as text, replayed, and checked on a server. Deals are seeded: the same seed gives the same game in every browser. The code is MIT licensed; fonts, and data from elsewhere, keep their own licences, stated in their repositories.
-
-Also here: [SumiLabu](https://github.com/johnmorrisdotca/sumilabu), MicroPython firmware and a telemetry dashboard for e-ink clocks.
 
 <sub>The pictures are made from the live demos (or, where there is none, from the package's own files) by [`scripts/`](scripts) (`pnpm cards`, `pnpm banner`), so they can be remade when a demo changes. Lettering is Geist and Zen Old Mincho, both under the SIL Open Font License.</sub>

@@ -206,14 +206,14 @@ export const PACKAGES = [
   { slug: "address-plus", group: "Maps, dice and seeds", line: "Parse, check and compare postal addresses.", name: "address-plus", jp: "アドレスプラス", surface: { selector: "#parse-answer", opaque: true } },
   {
     slug: "kamokamo", group: "Money and predictions", line: "Play-money prediction markets and stocks. Private beta.", name: "KamoKamo", jp: "カモカモ", url: "https://kamokamo.app/", privateCode: true,
-    surface: { width: 1100, height: 750, opaque: true, clip: () => ({ x: 0, y: 0, width: 1100, height: 750 }) },
+    surface: { width: 1100, height: 750, opaque: true, clip: () => ({ x: 0, y: 0, width: 1100, height: 695 }) },
   },
   {
     slug: "kinshu", group: "Money and predictions", line: "Currencies, cash and where each is used.", name: "Kinshu", jp: "金種", noDemo: true,
     surface: { selector: "#s", html: picture("kinshu/main/tests/browser/demo.spec.ts-snapshots/cash-chromium-linux.png", 133, 319, 854, 418) },
   },
   {
-    slug: "kane-money", group: "Money and predictions", line: "A currency converter for Mac, not yet released.", name: "Kane Money", jp: "カネマネー", privateCode: true, noLink: true,
+    slug: "kane-money", group: "Money and predictions", line: "A currency converter for Mac, not yet released.", name: "Kane Money", jp: "金", privateCode: true, noLink: true,
     // a copy of the app's own screenshot, since its repository is private
     surface: { width: 1100, height: 800, opaque: true, selector: "#s", html: `<style>body { margin: 0; } img { display: block; }</style><img id="s" src="data:image/png;base64,${readFileSync(new URL("../assets/kane-money.png", import.meta.url), "base64")}">` },
   },
