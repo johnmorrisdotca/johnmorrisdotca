@@ -32,7 +32,8 @@ for (const pkg of PACKAGES) {
   if (!pkg.surface) continue;
   if (only.length && !only.includes(pkg.slug)) continue;
   const page = await browser.newPage({ viewport: { width: pkg.surface.width ?? 1280, height: pkg.surface.height ?? 900 }, deviceScaleFactor: 2, bypassCSP: true });
-  await page.goto(pkg.url ?? `https://johnmorrisdotca.github.io/${pkg.slug}/`, { waitUntil: "networkidle" });
+  if (pkg.surface.html) await page.setContent(pkg.surface.html, { waitUntil: "networkidle" });
+  else await page.goto(pkg.url ?? `https://johnmorrisdotca.github.io/${pkg.slug}/`, { waitUntil: "networkidle" });
   await page.waitForTimeout(800);
   if (pkg.surface.prep) await pkg.surface.prep(page);
   await page.addStyleTag({ content: (pkg.surface.opaque ? "" : BARE) + (pkg.surface.css ?? "") + "\n/* */" });
@@ -71,7 +72,7 @@ function cardHtml(pkg, b64) {
   .line { position: absolute; left: 30px; right: 30px; bottom: 26px; font-size: 25px; line-height: 1.3; font-weight: 400; color: ${t.ivory}; opacity: .85; }
   .stage img.opaque { width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: 14px; }
 </style></head><body>
-<header><h1>${pkg.name}</h1><span class="jp">${pkg.jp}</span></header>
+<header><h1>${pkg.name}</h1><span class="jp">${pkg.jp ?? ""}</span></header>
 <p class="line">${pkg.line}</p>
 <div class="stage"><img id="s" ${pkg.surface.opaque ? 'class="opaque"' : ""} src="data:image/png;base64,${b64}"></div>
 <script>
