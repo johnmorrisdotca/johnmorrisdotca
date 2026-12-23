@@ -21,18 +21,29 @@ const picture = (p) => {
 const uses = (...slugs) => slugs.map((s) => `<a href="${gh}/${s}">${PACKAGES.find((p) => p.slug === s).name}</a>`);
 const list = (names) => `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 const NOTES = {
+  "Japanese design and crests": `The crests are also a font: <a href="${gh}/kamon-font">Kamon Font</a>, under <a href="#fonts">Fonts</a>.`,
   "Money and predictions": `KamoKamo is built on ${list(uses("kinshu", "hata", "kuni", "kazoku-ui"))}; Kane Money on ${list(uses("kinshu", "hata", "kuni", "chizu"))}.`,
 };
 
-const groups = [...new Set(PACKAGES.map((p) => p.group))];
+const GROUPS = ["Games", "Puzzles", "Dice and seeds", "Japanese utilities", "Japanese design and crests", "World and maps", "Money and predictions", "Space", "Sports", "Pictures and UI", "Fonts"];
+const stray = PACKAGES.find((p) => !GROUPS.includes(p.group));
+if (stray) throw new Error(`${stray.slug} is in no section`);
+
+// Three to a row, and two and two at the end where one card would be left alone.
+const rows = (items) => {
+  const out = [];
+  for (let i = 0; i < items.length; ) {
+    const n = items.length - i === 4 ? 2 : 3;
+    out.push(items.slice(i, (i += n)));
+  }
+  return out;
+};
 const section = (title) => {
   const list = PACKAGES.filter((p) => p.group === title);
-  const code = list.filter((p) => !p.privateCode).map((p) => `<a href="${repoOf(p)}">${p.name === "itsutsu.com" ? "its code" : p.name}</a>`).join(" · ");
+  const code = list.filter((p) => !p.privateCode).map((p) => `<a href="${repoOf(p)}">${p.name}</a>`).join(" · ");
   return `## ${title}
 
-<p align="center">
-${list.map(picture).join("\n&ensp;")}
-</p>
+${rows(list).map((row) => `<p align="center">\n${row.map(picture).join("&ensp;\n")}\n</p>`).join("\n")}
 
 <p align="center"><sub>Code: ${code}</sub></p>
 ${NOTES[title] ? `\n<p align="center"><sub>${NOTES[title]}</sub></p>\n` : ""}`;
@@ -42,12 +53,12 @@ const readme = `<picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="banner/banner-narrow-dark.png">
   <source media="(prefers-color-scheme: light) and (max-width: 600px)" srcset="banner/banner-narrow-light.png">
   <source media="(prefers-color-scheme: dark)" srcset="banner/banner-dark.png">
-  <img src="banner/banner-light.png" alt="Games, puzzles, words, maps, sports and space for the web. Small open-source packages, most with a demo to try and no dependencies, in English and Japanese." width="100%">
+  <img src="banner/banner-light.png" alt="Open-source packages for the web. Games, Japanese, maps, space, sports, money and fonts." width="100%">
 </picture>
 
-Click a picture to open its demo; one with no demo opens its code, and an app not yet released has no link. Each library installs from npm as \`@johnmorrisdotca/<name>\` (the fonts are not on npm yet), and its README says what its Japanese name means. Many are the games and tools of [itsutsu.com](https://itsutsu.com), taken out so anyone can use them; the rest are made the same way.
+Small open-source packages for the web: games and puzzles, Japanese language tools and family crests, maps, space, sports, money, pictures and fonts. Click a picture to open its demo or site; one with no demo opens its code, and an app not yet released has no link. Most packages install from npm as \`@johnmorrisdotca/<name>\` (the fonts are not on npm yet). Many have Japanese names, and each README says what its name means. Some of the games are played on [itsutsu.com](https://itsutsu.com).
 
-${groups.map(section).join("\n")}
+${GROUPS.map(section).join("\n")}
 ## Under the hood
 
 Rules are pure: every move makes a new state and changes nothing it was given, so a game can be saved as text, replayed, and checked on a server. Deals are seeded: the same seed gives the same game in every browser. The code is MIT licensed; fonts, and data from elsewhere, keep their own licences, stated in their repositories.

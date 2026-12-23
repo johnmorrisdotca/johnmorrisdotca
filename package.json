@@ -9,6 +9,7 @@
     "readme": "node scripts/make-readme.mjs"
   },
   "devDependencies": {
+    "@johnmorrisdotca/kinshu": "0.4.0",
     "playwright": "^1.63.0"
   }
 }

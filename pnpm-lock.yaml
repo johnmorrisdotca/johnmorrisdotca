@@ -8,11 +8,18 @@ importers:
 
   .:
     devDependencies:
+      '@johnmorrisdotca/kinshu':
+        specifier: 0.4.0
+        version: 0.4.0
       playwright:
         specifier: ^1.63.0
         version: 1.63.0
 
 packages:
+
+  '@johnmorrisdotca/kinshu@0.4.0':
+    resolution: {integrity: sha512-+ieebNybnouUzq0W0TxVudttmYf85s0Dry3r8HIUUX2nIgmmIyWmr4zMkhvXPXUbr1vNFBScBMUnftyvQtiMCw==}
+    engines: {node: '>=24'}
 
   playwright-core@1.63.0:
     resolution: {integrity: sha512-rYCsBF/M5HjUch52bbtVONEFjv6Xu8sm8h72dNlR5bzIE1fvC/bxgspzkjSfU+MweEMmPM8KJebG6nnyxo5mCg==}
@@ -25,6 +32,8 @@ packages:
     hasBin: true
 
 snapshots:
+
+  '@johnmorrisdotca/kinshu@0.4.0': {}
 
   playwright-core@1.63.0: {}
 

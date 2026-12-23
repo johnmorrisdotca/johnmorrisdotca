@@ -2,11 +2,38 @@
 // `selector` is the element to photograph; `prep` gets the demo into a state worth showing.
 import { readFileSync } from "node:fs";
 import { TOKENS } from "./look.mjs";
+import { breakdown } from "@johnmorrisdotca/kinshu/breakdown";
+import { cad } from "@johnmorrisdotca/kinshu/cash/cad";
 
 // For a repository with no live demo: part of a picture it has committed, as [left, top, width, height].
 const raw = "https://raw.githubusercontent.com/johnmorrisdotca";
 const picture = (path, x, y, w, h) =>
   `<style>body { margin: 0; } #s { width: ${w}px; height: ${h}px; overflow: hidden; border-radius: 14px; } img { display: block; margin: -${y}px 0 0 -${x}px; }</style><div id="s"><img src="${raw}/${path}"></div>`;
+
+// Several pieces of one committed picture, side by side: the top left corner of each, then their size.
+const tiles = (path, corners, w, h, columns, scale = 1) =>
+  `<style>body { margin: 0; } #s { display: inline-grid; grid-template-columns: repeat(${columns}, ${w * scale}px); gap: 6px; padding: 8px; background: ${TOKENS.ivory}; border-radius: 14px; }
+   .t { width: ${w}px; height: ${h}px; overflow: hidden; zoom: ${scale}; } img { display: block; }</style><div id="s">${corners.map(([x, y]) => `<div class="t"><img src="${raw}/${path}" style="margin: -${y}px 0 0 -${x}px"></div>`).join("")}</div>`;
+
+// An amount of Canadian cash as the notes and coins that the package's breakdown gives for it.
+const INK = { 10000: "#8a6a45", 5000: "#b2474a", 2000: "#3f7a58", 1000: "#6d568c", 500: "#3f6f9c" };
+function cashHtml(cents) {
+  const pieces = [...cad.notes.map((minor) => ({ minor, kind: "note" })), ...cad.coins.map((minor) => ({ minor, kind: "coin" }))];
+  const drawn = breakdown(cents, pieces).flatMap((p) => Array(p.count).fill(p));
+  return `<style>body { margin: 0; font-family: system-ui; } #s { width: 520px; padding: 4px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; color: ${TOKENS.ivory}; }
+    h2 { width: 100%; margin: 0; text-align: center; font-size: 46px; }
+    .note { width: 156px; height: 76px; border-radius: 8px; border: 3px solid rgba(255,255,255,.65); display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 700; }
+    .coin { width: 76px; height: 76px; border-radius: 50%; background: #c9ccd0; border: 4px solid #e8eaec; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; color: ${TOKENS.ink}; }</style>
+    <div id="s"><h2>$${(cents / 100).toFixed(2)}</h2>${drawn.map((p) => (p.kind === "note" ? `<div class="note" style="background:${INK[p.minor]}">$${p.minor / 100}</div>` : `<div class="coin">${p.minor}¢</div>`)).join("")}</div>`;
+}
+
+// The smallest rectangle around two elements of the page.
+async function around(page, first, last) {
+  await page.evaluate(() => scrollTo(0, 0));
+  const a = await page.locator(first).boundingBox();
+  const b = await page.locator(last).boundingBox();
+  return { x: a.x, y: a.y, width: b.x + b.width - a.x, height: b.y + b.height - a.y };
+}
 
 const click = (page, text) => page.getByRole("button", { name: text, exact: true }).first().click();
 
@@ -42,7 +69,7 @@ async function marbles(page) {
 
 export const PACKAGES = [
   {
-    slug: "itsutsu", group: "The site", line: "Board games, puzzles and cards at your own pace. By invitation.", name: "itsutsu.com", jp: "五つ", url: "https://itsutsu.com/",
+    slug: "itsutsu", group: "Games", line: "Board games, puzzles and cards at your own pace. By invitation.", name: "Itsutsu", jp: "五つ", url: "https://itsutsu.com/",
     surface: {
       width: 560, height: 1000, opaque: true,
       // the first two families on the home page
@@ -54,7 +81,7 @@ export const PACKAGES = [
     },
   },
   { slug: "toranpu", group: "Games", line: "Card games with computer players.", name: "Toranpu", jp: "トランプ", surface: { width: 620, selector: ".table", css: "#seats, #piles, .moves { display: none !important; }" } },
-  { slug: "hitotsu", group: "Games", line: "The colour-card shedding game, for two to eight.", name: "Hitotsu", jp: "一つ", surface: { width: 620, selector: "#table" } },
+  { slug: "hitotsu", group: "Games", line: "The colour-card shedding game, for two to eight.", name: "Hitotsu", jp: "一つ", surface: { width: 620, clip: (page) => around(page, "#table .ht-felt", "#table .ht-hand") } },
   {
     slug: "narabe", group: "Games", line: "One rules engine for many board games.", name: "Narabe", jp: "並べ",
     surface: {
@@ -73,7 +100,9 @@ export const PACKAGES = [
   {
     slug: "gunjin", group: "Games", line: "Hidden-rank games for one device.", name: "Gunjin", jp: "軍人",
     surface: {
-      width: 620, selector: ".gj-board",
+      width: 620, opaque: true,
+      // the near corner of the board, so the pieces can be read
+      clip: (page) => around(page, '.gj-cell[aria-label="1, 7"]', '.gj-cell[aria-label="5, 9"]'),
       async prep(page) {
         // lay the nine pieces of the setup along the home row
         for (let x = 1; x <= 9; x++) await page.locator(`.gj-cell[aria-label="${x}, 9"]`).click();
@@ -111,7 +140,8 @@ export const PACKAGES = [
   {
     slug: "jirai", group: "Puzzles", line: "Minesweeper that never makes you guess.", name: "Jirai", jp: "地雷",
     surface: {
-      selector: ".jr-board",
+      opaque: true,
+      clip: (page) => around(page, '.jr-cell[data-cell="20"]', '.jr-cell[data-cell="70"]'),
       async prep(page) {
         // open the middle of the field: the first reveal deals it
         await page.locator('.jr-cell[data-cell="40"]').click();
@@ -123,51 +153,32 @@ export const PACKAGES = [
   {
     slug: "karakuri", group: "Puzzles", line: "Small puzzle games, by finger or mouse.", name: "Karakuri", jp: "からくり",
     surface: {
-      width: 620, selector: "#board", css: ".kk-keyboard-help { display: none !important; }",
+      width: 620, opaque: true,
+      async clip(page) {
+        const b = await page.locator("#board .kk-canvas").boundingBox();
+        return { x: b.x + b.width * 0.14, y: b.y + b.height * 0.22, width: b.width * 0.72, height: b.height * 0.5 };
+      },
       async prep(page) {
         await click(page, "Tube Sort");
         await page.waitForTimeout(500);
       },
     },
   },
-  { slug: "houseki", group: "Puzzles", line: "Gem and stone matching puzzles.", name: "Houseki", jp: "宝石", surface: { width: 620, selector: ".game-screen" } },
+  { slug: "houseki", group: "Puzzles", line: "Gem and stone matching puzzles.", name: "Houseki", jp: "宝石", surface: { width: 620, selector: ".full-board", async prep(page) {
+        await page.getByRole("link", { name: /Gem Swap/ }).or(page.getByRole("button", { name: /Gem Swap/ })).first().click();
+        await page.waitForTimeout(800);
+      } } },
   { slug: "kyuubu", group: "Puzzles", line: "A turning cube from 2×2 to 7×7.", name: "Kyuubu", jp: "キューブ", surface: { selector: "#stage" } },
   {
-    slug: "kotoba", group: "Words and Japanese", line: "Word lists in English, French, German and Japanese.", name: "Kotoba", jp: "言葉",
+    slug: "kumimoji", group: "Games", line: "The crossword tile race, in English and Japanese kana.", name: "Kumimoji", jp: "組み文字",
     surface: {
-      width: 560,
-      // just the grid of guesses, a little loose
-      async clip(page) {
-        const b = await page.locator(".kt-grid").boundingBox();
-        return { x: b.x - 16, y: b.y - 16, width: b.width + 32, height: b.height + 14 };
-      },
-      async prep(page) {
-        for (const w of ["crane", "stole", "point"]) {
-          await page.keyboard.type(w, { delay: 40 });
-          await page.keyboard.press("Enter");
-          await page.waitForTimeout(500);
-        }
-      },
-    },
-  },
-  { slug: "bushu", group: "Words and Japanese", line: "Find a kanji by the parts it is made of.", name: "Bushu", jp: "部首", surface: {
-      width: 1000, opaque: true,
-      // the grid of parts, with two chosen: the rest are dimmed, and what still fits stays lit
-      async clip(page) {
-        const grid = await page.locator(".bp-grid:visible").first().boundingBox();
-        return { x: grid.x - 6, y: grid.y + 2, width: grid.width + 12, height: 262 };
-      },
-      async prep(page) {
-        await page.locator(".bp-tile", { hasText: /^氵$/ }).first().click();
-        await page.locator(".bp-tile", { hasText: /^口$/ }).first().click();
-        await page.waitForTimeout(400);
-      },
-    } },
-  { slug: "hikidashi", group: "Words and Japanese", line: "A drawer of small Japanese text tools.", name: "Hikidashi", jp: "引き出し", surface: { width: 620, selector: "#wareki", opaque: true } },
-  {
-    slug: "kumimoji", group: "Words and Japanese", line: "The crossword tile race, in English and Japanese kana.", name: "Kumimoji", jp: "組み文字",
-    surface: {
-      width: 620, selector: "#table", css: ".km-status, .km-notes, .km-keep, details { display: none !important; }",
+      width: 620, async clip(page) {
+        await page.evaluate(() => scrollTo(0, 0));
+        const board = await page.locator(".km-board").first().boundingBox();
+        const hand = await page.locator(".km-hand").first().boundingBox();
+        const top = board.y + board.height * 0.3;
+        return { x: board.x + board.width * 0.18, y: top, width: board.width * 0.64, height: hand.y + hand.height - top };
+      }, css: ".km-status, .km-notes, .km-keep, .km-controls, details { display: none !important; }",
       async prep(page) {
         await click(page, "Kana");
         await page.locator("#new").click();
@@ -181,19 +192,51 @@ export const PACKAGES = [
       },
     },
   },
-  { slug: "jisho", group: "Words and Japanese", line: "Japanese words and kanji, fetched as needed.", name: "Jisho", jp: "辞書", surface: { selector: "#grid", opaque: true } },
-  { slug: "nanori", group: "Words and Japanese", line: "Japanese names for test data and stories.", name: "Nanori", jp: "名乗り", surface: { width: 620, opaque: true, async clip(page) {
+  { slug: "jisho", group: "Japanese utilities", line: "Japanese words and kanji, fetched as needed.", name: "Jisho", jp: "辞書", surface: { selector: "#grid", opaque: true } },
+  { slug: "bushu", group: "Japanese utilities", line: "Find a kanji by the parts it is made of.", name: "Bushu", jp: "部首", surface: {
+      width: 1000, opaque: true,
+      // the grid of parts, with two chosen: the rest are dimmed, and what still fits stays lit
+      async clip(page) {
+        const grid = await page.locator(".bp-grid:visible").first().boundingBox();
+        return { x: grid.x - 6, y: grid.y + 2, width: grid.width + 12, height: 262 };
+      },
+      async prep(page) {
+        await page.locator(".bp-tile", { hasText: /^氵$/ }).first().click();
+        await page.locator(".bp-tile", { hasText: /^口$/ }).first().click();
+        await page.waitForTimeout(400);
+      },
+    } },
+  { slug: "hikidashi", group: "Japanese utilities", line: "A drawer of small Japanese text tools.", name: "Hikidashi", jp: "引き出し", surface: { width: 420, selector: "#wareki-answer", opaque: true } },
+  { slug: "nanori", group: "Japanese utilities", line: "Japanese names for test data and stories.", name: "Nanori", jp: "名乗り", surface: { width: 620, opaque: true, async clip(page) {
         const b = await page.locator("#results").boundingBox();
-        return { x: b.x, y: b.y, width: b.width, height: 420 };
+        return { x: b.x, y: b.y, width: (b.width * 2) / 3, height: 205 };
       } } },
-  { slug: "kamon-crests", group: "Words and Japanese", line: "Japanese family crests, drawn step by step.", name: "Kamon Crests", jp: "家紋", surface: { selector: "ul.grid", opaque: true, css: "ul.grid { width: 560px; grid-template-columns: repeat(4, 1fr) !important; padding: 10px !important; background: #f7f5f1; } ul.grid li:nth-child(n+13), .tile > :not(.pic) { display: none !important; }" } },
   {
-    slug: "hyakumon", group: "Words and Japanese", line: "A gallery of Japanese family crests.", name: "Hyakumon", jp: "百紋", url: "https://hyakumon.com/",
+    slug: "kotoba", group: "Japanese utilities", line: "Word lists in English, French, German and Japanese.", name: "Kotoba", jp: "言葉",
+    surface: {
+      width: 560,
+      // just the grid of guesses, a little loose
+      async clip(page) {
+        const b = await page.locator(".kt-grid").first().boundingBox();
+        return { x: b.x - 16, y: b.y - 16, width: b.width + 32, height: b.height + 14 };
+      },
+      async prep(page) {
+        for (const w of ["crane", "stole", "point"]) {
+          await page.keyboard.type(w, { delay: 40 });
+          await page.keyboard.press("Enter");
+          await page.waitForTimeout(500);
+        }
+      },
+    },
+  },
+  { slug: "kamon-crests", group: "Japanese design and crests", line: "Japanese family crests, drawn step by step.", name: "Kamon Crests", jp: "家紋", surface: { selector: "#s", html: tiles("kamon-crests/main/docs/images/construction-desk-light.webp", [[386, 12], [550, 12], [714, 12], [878, 12]], 164, 164, 2) } },
+  {
+    slug: "hyakumon", group: "Japanese design and crests", line: "A gallery of Japanese family crests.", name: "Hyakumon", jp: "百紋", url: "https://hyakumon.com/",
     surface: { opaque: true, clip: () => ({ x: 0, y: 140, width: 1280, height: 620 }) },
   },
-  { slug: "chizu", group: "Maps, dice and seeds", line: "Maps of the world and its countries.", name: "Chizu", jp: "地図", surface: { width: 620, selector: "#board" } },
+  { slug: "chizu", group: "World and maps", line: "Maps of the world and its countries.", name: "Chizu", jp: "地図", surface: { width: 620, selector: "#board" } },
   {
-    slug: "hata", group: "Maps, dice and seeds", line: "The flags of every country and many regions.", name: "Hata", jp: "旗",
+    slug: "hata", group: "World and maps", line: "The flags of every country and many regions.", name: "Hata", jp: "旗",
     surface: {
       selector: "#grid",
       // twelve flags without their captions, chosen so the card is not the start of the alphabet
@@ -202,16 +245,41 @@ export const PACKAGES = [
         #grid .tile, .fam-panel, .fam-panels { background: none !important; border: 0 !important; box-shadow: none !important; }`,
     },
   },
-  { slug: "kuni", group: "Maps, dice and seeds", line: "Every country and region, by code or by name.", name: "Kuni", jp: "国", surface: { selector: "#find-answer", opaque: true } },
-  { slug: "address-plus", group: "Maps, dice and seeds", line: "Parse, check and compare postal addresses.", name: "address-plus", jp: "アドレスプラス", surface: { selector: "#parse-answer", opaque: true } },
+  { slug: "kuni", group: "World and maps", line: "Every country and region, by code or by name.", name: "Kuni", jp: "国", surface: {
+      selector: "#card", opaque: true,
+      // one country's codes and names, lettered large
+      async prep(page) {
+        await page.evaluate(() => {
+          const [codes, english, japanese, own] = [...document.querySelectorAll("#find-answer dd")].map((dd) => dd.textContent);
+          const [flag, ...code] = codes.split(" ");
+          document.body.insertAdjacentHTML("afterbegin", `<div id="card" style="width:520px;padding:22px;background:#fffef9;color:#22231f;text-align:center;font-family:system-ui">
+            <div style="font-size:74px;line-height:1.1">${flag}</div>
+            <div style="font:700 40px/1.4 ui-monospace,monospace;color:#b2302f">${code.join(" ")}</div>
+            <div style="font:600 36px/1.35 system-ui">${english} \u00b7 ${japanese}</div>
+            <div style="font:500 24px/1.4 system-ui;color:#6f6a62">${own}</div></div>`);
+        });
+      },
+    } },
+  { slug: "address-plus", group: "World and maps", line: "Parse, check and compare postal addresses.", name: "Address Plus", jp: "アドレスプラス", surface: {
+      selector: "#card", opaque: true,
+      // the address as typed, then the parts the demo read out of it
+      async prep(page) {
+        await page.evaluate(() => {
+          const part = Object.fromEntries([...document.querySelectorAll("#parse-answer dt")].map((dt) => [dt.querySelector("code").textContent, dt.nextElementSibling.textContent]));
+          document.body.insertAdjacentHTML("afterbegin", `<div id="card" style="width:520px;padding:22px;background:#fffef9;color:#22231f;font:600 24px/1.35 system-ui">
+            <div style="border:2px solid #b2302f;border-radius:10px;padding:12px 16px">1600 Pennsylvania Ave NW, Washington, DC 20500</div>
+            <div style="text-align:center;font-size:30px;color:#b2302f">\u2193</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">${["number", "street", "type", "suffix", "city", "state", "zip"].map((k) => `<span style="background:#ece7dc;border-radius:8px;padding:6px 12px;text-align:center"><small style="display:block;font:500 14px system-ui;color:#6f6a62">${k}</small>${part[k]}</span>`).join("")}</div></div>`);
+        });
+      },
+    } },
   {
     slug: "kamokamo", group: "Money and predictions", line: "Play-money prediction markets and stocks. Private beta.", name: "KamoKamo", jp: "カモカモ", url: "https://kamokamo.app/", privateCode: true,
     surface: { width: 1100, height: 750, opaque: true, clip: () => ({ x: 0, y: 0, width: 1100, height: 695 }) },
   },
   {
     slug: "kinshu", group: "Money and predictions", line: "Currencies, cash and where each is used.", name: "Kinshu", jp: "金種", noDemo: true,
-    surface: { selector: "#s", html: picture("kinshu/main/tests/browser/demo.spec.ts-snapshots/cash-chromium-linux.png", 133, 319, 854, 418) },
-  },
+    surface: { selector: "#s", html: cashHtml(18505) } },
   {
     slug: "kane-money", group: "Money and predictions", line: "A currency converter for Mac, not yet released.", name: "Kane Money", jp: "金", privateCode: true, noLink: true,
     // a copy of the app's own screenshot, since its repository is private
@@ -229,15 +297,15 @@ export const PACKAGES = [
   { slug: "dougu-sports", group: "Sports", line: "Balls, gear, trophies and crests, as SVG.", name: "Dougu Sports", jp: "道具", surface: { selector: "#case", css: "#case { display: flex !important; gap: 0 !important; width: max-content; } #case .case-play { display: none !important; } #case li, #case .case-stage { background: none !important; border: 0 !important; box-shadow: none !important; } #case .case-stage svg { width: 170px !important; height: 170px !important; } #case li { width: 170px !important; }" } },
   { slug: "senshu-jerseys", group: "Sports", line: "Jerseys, caps and helmets, front and back.", name: "Senshu Jerseys", jp: "選手", surface: { selector: "#stage", css: "#stage { background: none !important; border: 0 !important; box-shadow: none !important; }" } },
   { slug: "meigen-sports", group: "Sports", line: "Sports quotes and dates, checked to source.", name: "Meigen Sports", jp: "名言", surface: { width: 520, selector: ".today-panel", opaque: true, css: ".today-options, .today-main > :not(#today-facts):not(:first-child), #today-facts .tags { display: none !important; }" } },
-  { slug: "korokoro", group: "Maps, dice and seeds", line: "Dice, with the exact odds of every throw.", name: "Korokoro", jp: "コロコロ", surface: { width: 620, selector: ".kk-felt", css: ".kk-mute, .kk-felt::before, .kk-felt::after, .kk-tray::before, .kk-tray::after { display: none !important; }" } },
-  { slug: "tane", group: "Maps, dice and seeds", line: "Seeded random numbers: the same on every device.", name: "Tane", jp: "種", surface: { width: 620, selector: ".seed-box" } },
+  { slug: "korokoro", group: "Dice and seeds", line: "Dice, with the exact odds of every throw.", name: "Korokoro", jp: "コロコロ", surface: { width: 620, selector: ".kk-felt", css: ".kk-mute, .kk-felt::before, .kk-felt::after, .kk-tray::before, .kk-tray::after { display: none !important; }" } },
+  { slug: "tane", group: "Dice and seeds", line: "Seeded random numbers: the same on every device.", name: "Tane", jp: "種", surface: { width: 620, selector: ".seed-box" } },
   { slug: "koyomi-calendars", group: "Pictures and UI", line: "Calendar pages, drawn as SVG.", name: "Koyomi Calendars", jp: "暦", surface: { opaque: true, async clip(page) {
         const b = await page.locator("#gallery").boundingBox();
         return { x: b.x, y: b.y, width: 560, height: 340 };
       } } },
   { slug: "hako-devices", group: "Pictures and UI", line: "Devices as line drawings and in 3D.", name: "Hako Devices", jp: "箱", surface: { selector: "#hero" } },
   { slug: "fuda-cards", group: "Pictures and UI", line: "Card frames with foil, stacks and wear.", name: "Fuda Cards", jp: "札", surface: { selector: "#card" } },
-  { slug: "kazoku-ui", group: "Pictures and UI", line: "The interface parts these packages share.", name: "Kazoku UI", jp: "家族", surface: { selector: "#scene", opaque: true } },
+  { slug: "kazoku-ui", group: "Pictures and UI", line: "The interface parts these packages share.", name: "Kazoku UI", jp: "家族", surface: { width: 440, selector: "#controls", opaque: true } },
   {
     slug: "michroma-jp", group: "Fonts", line: "A wide display font with Latin and kana.", name: "Microma JP", noDemo: true,
     surface: { selector: "#s", html: `<style>
@@ -247,6 +315,5 @@ export const PACKAGES = [
   },
   {
     slug: "kamon-font", group: "Fonts", line: "Japanese family crests as a font.", name: "Kamon Font", jp: "家紋フォント", noDemo: true,
-    surface: { selector: "#s", html: picture("kamon-font/main/e2e/demo.spec.ts-snapshots/crest-grid-chromium-linux.png", 25, 183, 696, 288) },
-  },
+    surface: { selector: "#s", html: tiles("kamon-font/main/e2e/demo.spec.ts-snapshots/crest-grid-chromium-linux.png", [[78, 198], [255, 198], [431, 198], [607, 198], [78, 346], [255, 346], [431, 346], [607, 346]], 62, 60, 4, 2) } },
 ];
