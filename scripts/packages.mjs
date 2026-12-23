@@ -1,5 +1,6 @@
 // Each package: its name, its Japanese name, and which part of its live demo is the play surface.
 // `selector` is the element to photograph; `prep` gets the demo into a state worth showing.
+import { readFileSync } from "node:fs";
 import { TOKENS } from "./look.mjs";
 
 // For a repository with no live demo: part of a picture it has committed, as [left, top, width, height].
@@ -203,6 +204,19 @@ export const PACKAGES = [
   },
   { slug: "kuni", group: "Maps, dice and seeds", line: "Every country and region, by code or by name.", name: "Kuni", jp: "国", surface: { selector: "#find-answer", opaque: true } },
   { slug: "address-plus", group: "Maps, dice and seeds", line: "Parse, check and compare postal addresses.", name: "address-plus", jp: "アドレスプラス", surface: { selector: "#parse-answer", opaque: true } },
+  {
+    slug: "kamokamo", group: "Money and predictions", line: "Play-money prediction markets and stocks. Private beta.", name: "KamoKamo", jp: "カモカモ", url: "https://kamokamo.app/", privateCode: true,
+    surface: { width: 1100, height: 750, opaque: true, clip: () => ({ x: 0, y: 0, width: 1100, height: 695 }) },
+  },
+  {
+    slug: "kinshu", group: "Money and predictions", line: "Currencies, cash and where each is used.", name: "Kinshu", jp: "金種", noDemo: true,
+    surface: { selector: "#s", html: picture("kinshu/main/tests/browser/demo.spec.ts-snapshots/cash-chromium-linux.png", 133, 319, 854, 418) },
+  },
+  {
+    slug: "kane-money", group: "Money and predictions", line: "A currency converter for Mac, not yet released.", name: "Kane Money", jp: "金", privateCode: true, noLink: true,
+    // a copy of the app's own screenshot, since its repository is private
+    surface: { width: 1100, height: 800, opaque: true, selector: "#s", html: `<style>body { margin: 0; } img { display: block; }</style><img id="s" src="data:image/png;base64,${readFileSync(new URL("../assets/kane-money.png", import.meta.url), "base64")}">` },
+  },
   { slug: "chikyu-earth", group: "Space", line: "A line-drawn globe that turns like the Earth.", name: "Chikyu Earth", jp: "地球", surface: { selector: "#earth" } },
   { slug: "wakusei-planets", group: "Space", line: "The Sun, planets and moons, drawn or mapped.", name: "Wakusei Planets", jp: "惑星", surface: { opaque: true, async clip(page) {
         const b = await page.locator("#main").boundingBox();
@@ -215,10 +229,6 @@ export const PACKAGES = [
   { slug: "dougu-sports", group: "Sports", line: "Balls, gear, trophies and crests, as SVG.", name: "Dougu Sports", jp: "道具", surface: { selector: "#case", css: "#case { display: flex !important; gap: 0 !important; width: max-content; } #case .case-play { display: none !important; } #case li, #case .case-stage { background: none !important; border: 0 !important; box-shadow: none !important; } #case .case-stage svg { width: 170px !important; height: 170px !important; } #case li { width: 170px !important; }" } },
   { slug: "senshu-jerseys", group: "Sports", line: "Jerseys, caps and helmets, front and back.", name: "Senshu Jerseys", jp: "選手", surface: { selector: "#stage", css: "#stage { background: none !important; border: 0 !important; box-shadow: none !important; }" } },
   { slug: "meigen-sports", group: "Sports", line: "Sports quotes and dates, checked to source.", name: "Meigen Sports", jp: "名言", surface: { width: 520, selector: ".today-panel", opaque: true, css: ".today-options, .today-main > :not(#today-facts):not(:first-child), #today-facts .tags { display: none !important; }" } },
-  {
-    slug: "kinshu", group: "Maps, dice and seeds", line: "Currencies, cash and where each is used.", name: "Kinshu", jp: "金種", noDemo: true,
-    surface: { selector: "#s", html: picture("kinshu/main/tests/browser/demo.spec.ts-snapshots/cash-chromium-linux.png", 133, 319, 854, 418) },
-  },
   { slug: "korokoro", group: "Maps, dice and seeds", line: "Dice, with the exact odds of every throw.", name: "Korokoro", jp: "コロコロ", surface: { width: 620, selector: ".kk-felt", css: ".kk-mute, .kk-felt::before, .kk-felt::after, .kk-tray::before, .kk-tray::after { display: none !important; }" } },
   { slug: "tane", group: "Maps, dice and seeds", line: "Seeded random numbers: the same on every device.", name: "Tane", jp: "種", surface: { width: 620, selector: ".seed-box" } },
   { slug: "koyomi-calendars", group: "Pictures and UI", line: "Calendar pages, drawn as SVG.", name: "Koyomi Calendars", jp: "暦", surface: { opaque: true, async clip(page) {

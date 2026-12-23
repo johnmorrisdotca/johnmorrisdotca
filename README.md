@@ -5,7 +5,7 @@
   <img src="banner/banner-light.png" alt="Games, puzzles, words, maps, sports and space for the web. Small open-source packages, most with a demo to try and no dependencies, in English and Japanese." width="100%">
 </picture>
 
-Click a picture to open its demo; one with no demo opens its code. Each library installs from npm as `@johnmorrisdotca/<name>` (the fonts are not on npm yet), and its README says what its Japanese name means. Many are the games and tools of [itsutsu.com](https://itsutsu.com), taken out so anyone can use them; the rest are made the same way.
+Click a picture to open its demo; one with no demo opens its code, and an app not yet released has no link. Each library installs from npm as `@johnmorrisdotca/<name>` (the fonts are not on npm yet), and its README says what its Japanese name means. Many are the games and tools of [itsutsu.com](https://itsutsu.com), taken out so anyone can use them; the rest are made the same way.
 
 ## The site
 
@@ -68,12 +68,23 @@ Click a picture to open its demo; one with no demo opens its code. Each library 
 &ensp;<a href="https://johnmorrisdotca.github.io/hata/"><img src="cards/hata.jpg" width="268" alt="Hata 旗: The flags of every country and many regions. Open the demo."></a>
 &ensp;<a href="https://johnmorrisdotca.github.io/kuni/"><img src="cards/kuni.jpg" width="268" alt="Kuni 国: Every country and region, by code or by name. Open the demo."></a>
 &ensp;<a href="https://johnmorrisdotca.github.io/address-plus/"><img src="cards/address-plus.jpg" width="268" alt="address-plus アドレスプラス: Parse, check and compare postal addresses. Open the demo."></a>
-&ensp;<a href="https://github.com/johnmorrisdotca/kinshu"><img src="cards/kinshu.jpg" width="268" alt="Kinshu 金種: Currencies, cash and where each is used. Open its code."></a>
 &ensp;<a href="https://johnmorrisdotca.github.io/korokoro/"><img src="cards/korokoro.jpg" width="268" alt="Korokoro コロコロ: Dice, with the exact odds of every throw. Open the demo."></a>
 &ensp;<a href="https://johnmorrisdotca.github.io/tane/"><img src="cards/tane.jpg" width="268" alt="Tane 種: Seeded random numbers: the same on every device. Open the demo."></a>
 </p>
 
-<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/chizu">Chizu</a> · <a href="https://github.com/johnmorrisdotca/hata">Hata</a> · <a href="https://github.com/johnmorrisdotca/kuni">Kuni</a> · <a href="https://github.com/johnmorrisdotca/address-plus">address-plus</a> · <a href="https://github.com/johnmorrisdotca/kinshu">Kinshu</a> · <a href="https://github.com/johnmorrisdotca/korokoro">Korokoro</a> · <a href="https://github.com/johnmorrisdotca/tane">Tane</a></sub></p>
+<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/chizu">Chizu</a> · <a href="https://github.com/johnmorrisdotca/hata">Hata</a> · <a href="https://github.com/johnmorrisdotca/kuni">Kuni</a> · <a href="https://github.com/johnmorrisdotca/address-plus">address-plus</a> · <a href="https://github.com/johnmorrisdotca/korokoro">Korokoro</a> · <a href="https://github.com/johnmorrisdotca/tane">Tane</a></sub></p>
+
+## Money and predictions
+
+<p align="center">
+<a href="https://kamokamo.app/"><img src="cards/kamokamo.jpg" width="268" alt="KamoKamo カモカモ: Play-money prediction markets and stocks. Private beta. Open the demo."></a>
+&ensp;<a href="https://github.com/johnmorrisdotca/kinshu"><img src="cards/kinshu.jpg" width="268" alt="Kinshu 金種: Currencies, cash and where each is used. Open its code."></a>
+&ensp;<img src="cards/kane-money.jpg" width="268" alt="Kane Money 金: A currency converter for Mac, not yet released.">
+</p>
+
+<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/kinshu">Kinshu</a></sub></p>
+
+<p align="center"><sub>KamoKamo is built on <a href="https://github.com/johnmorrisdotca/kinshu">Kinshu</a>, <a href="https://github.com/johnmorrisdotca/hata">Hata</a>, <a href="https://github.com/johnmorrisdotca/kuni">Kuni</a> and <a href="https://github.com/johnmorrisdotca/kazoku-ui">Kazoku UI</a>; Kane Money on <a href="https://github.com/johnmorrisdotca/kinshu">Kinshu</a>, <a href="https://github.com/johnmorrisdotca/hata">Hata</a>, <a href="https://github.com/johnmorrisdotca/kuni">Kuni</a> and <a href="https://github.com/johnmorrisdotca/chizu">Chizu</a>.</sub></p>
 
 ## Space
 
@@ -121,7 +132,5 @@ Click a picture to open its demo; one with no demo opens its code. Each library 
 ## Under the hood
 
 Rules are pure: every move makes a new state and changes nothing it was given, so a game can be saved as text, replayed, and checked on a server. Deals are seeded: the same seed gives the same game in every browser. The code is MIT licensed; fonts, and data from elsewhere, keep their own licences, stated in their repositories.
-
-Also here: [SumiLabu](https://github.com/johnmorrisdotca/sumilabu), MicroPython firmware and a telemetry dashboard for e-ink clocks.
 
 <sub>The pictures are made from the live demos (or, where there is none, from the package's own files) by [`scripts/`](scripts) (`pnpm cards`, `pnpm banner`), so they can be remade when a demo changes. Lettering is Geist and Zen Old Mincho, both under the SIL Open Font License.</sub>
