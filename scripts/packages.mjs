@@ -301,7 +301,7 @@ export const PACKAGES = [
   { slug: "tane", group: "Dice and seeds", line: "Seeded random numbers: the same on every device.", name: "Tane", jp: "種", surface: { width: 620, selector: ".seed-box" } },
   { slug: "koyomi-calendars", group: "Pictures and UI", line: "Calendar pages, drawn as SVG.", name: "Koyomi Calendars", jp: "暦", surface: { opaque: true, async clip(page) {
         const b = await page.locator("#gallery").boundingBox();
-        return { x: b.x, y: b.y, width: 560, height: 340 };
+        return { x: b.x, y: b.y, width: 560, height: 305 };
       } } },
   { slug: "hako-devices", group: "Pictures and UI", line: "Devices as line drawings and in 3D.", name: "Hako Devices", jp: "箱", surface: { selector: "#hero" } },
   { slug: "fuda-cards", group: "Pictures and UI", line: "Card frames with foil, stacks and wear.", name: "Fuda Cards", jp: "札", surface: { selector: "#card" } },
