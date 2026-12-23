@@ -87,7 +87,7 @@ Small open-source packages for the web: games and puzzles, Japanese language too
 ## World and maps
 
 <p align="center">
-<a href="https://johnmorrisdotca.github.io/chizu/"><img src="cards/chizu.jpg" width="268" alt="Chizu 地図: Maps of the world and its countries. Open the demo."></a>&ensp;
+<a href="https://johnmorrisdotca.github.io/chizu/"><img src="cards/chizu.jpg" width="268" alt="Chizu 地図: Countries with their provinces, states and regions. Open the demo."></a>&ensp;
 <a href="https://johnmorrisdotca.github.io/hata/"><img src="cards/hata.jpg" width="268" alt="Hata 旗: The flags of every country and many regions. Open the demo."></a>
 </p>
 <p align="center">
@@ -160,6 +160,6 @@ Small open-source packages for the web: games and puzzles, Japanese language too
 
 ## Under the hood
 
-Rules are pure: every move makes a new state and changes nothing it was given, so a game can be saved as text, replayed, and checked on a server. Deals are seeded: the same seed gives the same game in every browser. The code is MIT licensed; fonts, and data from elsewhere, keep their own licences, stated in their repositories.
+Most packages are small, with few or no runtime dependencies, tests, a demo to try, and both English and Japanese. Where there are rules to run, as in the games, they are pure: every move makes a new state, so a game can be saved as text, replayed, and checked on a server. The code is MIT licensed; fonts, and data from elsewhere, keep their own licences, stated in their repositories.
 
 <sub>The pictures are made from the live demos (or, where there is none, from the package's own files) by [`scripts/`](scripts) (`pnpm cards`, `pnpm banner`), so they can be remade when a demo changes. Lettering is Geist and Zen Old Mincho, both under the SIL Open Font License.</sub>

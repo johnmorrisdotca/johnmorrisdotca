@@ -61,7 +61,7 @@ Small open-source packages for the web: games and puzzles, Japanese language too
 ${GROUPS.map(section).join("\n")}
 ## Under the hood
 
-Rules are pure: every move makes a new state and changes nothing it was given, so a game can be saved as text, replayed, and checked on a server. Deals are seeded: the same seed gives the same game in every browser. The code is MIT licensed; fonts, and data from elsewhere, keep their own licences, stated in their repositories.
+Most packages are small, with few or no runtime dependencies, tests, a demo to try, and both English and Japanese. Where there are rules to run, as in the games, they are pure: every move makes a new state, so a game can be saved as text, replayed, and checked on a server. The code is MIT licensed; fonts, and data from elsewhere, keep their own licences, stated in their repositories.
 
 <sub>The pictures are made from the live demos (or, where there is none, from the package's own files) by [\`scripts/\`](scripts) (\`pnpm cards\`, \`pnpm banner\`), so they can be remade when a demo changes. Lettering is Geist and Zen Old Mincho, both under the SIL Open Font License.</sub>
 `;

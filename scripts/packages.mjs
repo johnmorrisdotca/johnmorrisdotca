@@ -234,7 +234,10 @@ export const PACKAGES = [
     slug: "hyakumon", group: "Japanese design and crests", line: "A gallery of Japanese family crests.", name: "Hyakumon", jp: "百紋", url: "https://hyakumon.com/",
     surface: { opaque: true, clip: () => ({ x: 0, y: 140, width: 1280, height: 620 }) },
   },
-  { slug: "chizu", group: "World and maps", line: "Maps of the world and its countries.", name: "Chizu", jp: "地図", surface: { width: 620, selector: "#board" } },
+  { slug: "chizu", group: "World and maps", line: "Countries with their provinces, states and regions.", name: "Chizu", jp: "地図", surface: { width: 900, selector: "#board svg.chizu", opaque: true, css: "#board svg.chizu .cz-land { stroke: #4b4a44 !important; stroke-width: 2px !important; } #board .czm-stage > :not(svg) { display: none !important; }", async prep(page) {
+        await page.locator("select#map").selectOption("divisions:ca");
+        await page.waitForTimeout(1500);
+      } } },
   {
     slug: "hata", group: "World and maps", line: "The flags of every country and many regions.", name: "Hata", jp: "旗",
     surface: {
@@ -286,12 +289,15 @@ export const PACKAGES = [
     surface: { width: 1100, height: 800, opaque: true, selector: "#s", html: `<style>body { margin: 0; } img { display: block; }</style><img id="s" src="data:image/png;base64,${readFileSync(new URL("../assets/kane-money.png", import.meta.url), "base64")}">` },
   },
   { slug: "chikyu-earth", group: "Space", line: "A line-drawn globe that turns like the Earth.", name: "Chikyu Earth", jp: "地球", surface: { selector: "#earth" } },
-  { slug: "wakusei-planets", group: "Space", line: "The Sun, planets and moons, drawn or mapped.", name: "Wakusei Planets", jp: "惑星", surface: { opaque: true, async clip(page) {
-        const b = await page.locator("#main").boundingBox();
-        return { x: b.x + b.width / 2 - 260, y: b.y + 60, width: 520, height: b.height - 120 };
+  { slug: "wakusei-planets", group: "Space", line: "The Sun, planets and moons, drawn or mapped.", name: "Wakusei Planets", jp: "惑星", surface: { selector: "#main", async prep(page) {
+        await page.getByRole("button", { name: "Line", exact: true }).first().click();
+        await page.waitForTimeout(1500);
       } } },
   { slug: "hoshi-stars", group: "Space", line: "Stars you can see, as data and sky charts.", name: "Hoshi Stars", jp: "星", surface: { selector: "svg#chart", opaque: true } },
-  { slug: "uchusen-rockets", group: "Space", line: "Rockets as line drawings and in 3D.", name: "Uchusen Rockets", jp: "宇宙船", surface: { selector: "#hero", css: "kazoku-options-window { display: none !important; }" } },
+  { slug: "uchusen-rockets", group: "Space", line: "Rockets as line drawings and in 3D.", name: "Uchusen Rockets", jp: "宇宙船", surface: { selector: "#hero", css: "kazoku-options-window { display: none !important; }", async prep(page) {
+        await page.getByRole("button", { name: "Falcon Heavy", exact: true }).first().click();
+        await page.waitForTimeout(2000);
+      } } },
   { slug: "taisen-brackets", group: "Sports", line: "Knockout brackets for any sport, as SVG.", name: "Taisen Brackets", jp: "対戦", surface: { selector: "#stage" } },
   { slug: "kyogijo-stadiums", group: "Sports", line: "Every sport's surface, drawn to scale.", name: "Kyogijo Stadiums", jp: "競技場", surface: { selector: "#felt" } },
   { slug: "dougu-sports", group: "Sports", line: "Balls, gear, trophies and crests, as SVG.", name: "Dougu Sports", jp: "道具", surface: { selector: "#case", css: "#case { display: flex !important; gap: 0 !important; width: max-content; } #case .case-play { display: none !important; } #case li, #case .case-stage { background: none !important; border: 0 !important; box-shadow: none !important; } #case .case-stage svg { width: 170px !important; height: 170px !important; } #case li { width: 170px !important; }" } },

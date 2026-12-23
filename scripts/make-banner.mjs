@@ -27,13 +27,13 @@ const cut = (src, natural, [x, y, w, h], width, radius) => {
 const marks = () => [
   DIE,
   `<div style="background:#fffef9;border-radius:50%;padding:5px">${cut(`${raw}/kamon-crests/main/docs/images/large-desk-light.webp`, 1100, [825, 23, 246, 246], 82, "50%")}</div>`,
-  cut(picture("cards/wakusei-planets.jpg"), 1200, WAKUSEI, 90, "50%"),
+  cut(picture("assets/planet.jpg"), 1200, PLANET, 90, "50%"),
   cut(picture("cards/hata.jpg"), 1200, FLAG, 86, "6px"),
   CARD,
   `<div style="font:40px/78px Microma, sans-serif;width:92px;text-align:center;background:#fffef9;color:#22231f;border-radius:14px">Aあ</div>`,
 ];
-// where the planet and the Canadian flag sit on their cards
-const WAKUSEI = [458, 273, 284, 284];
+// where the planet and the Canadian flag sit in their pictures
+const PLANET = [458, 273, 284, 284];
 const FLAG = [358, 221, 184, 94];
 
 const head = `<meta charset="utf-8">${FONTS_LINK}<style>
