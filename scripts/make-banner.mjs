@@ -80,8 +80,8 @@ function narrow(th) {
   .felt { position: absolute; left: 0; right: 0; bottom: 0; height: 128px; background: radial-gradient(90% 140% at 50% 40%, #376b55 0%, ${th.felt} 60%, #234a3a 100%); }
 </style></head><body>
 <img class="tile" src="${svg(th.tile)}">
-<h1>Games, puzzles and tools for the web.</h1>
-<p>Small open-source packages with no dependencies, each with a demo you can play, in English and Japanese.</p>
+<h1>Games, puzzles, words, maps, sports and space for the web.</h1>
+<p>Small open-source packages, most with a demo to try and no dependencies, in English and Japanese.</p>
 <div class="felt">${ROW}</div>
 </body></html>`;
 }
@@ -91,7 +91,7 @@ function html(th) {
   * { box-sizing: border-box; margin: 0; }
   body { width: ${W}px; height: ${H}px; background: ${th.bg}; position: relative; overflow: hidden; font-family: "Geist", system-ui, sans-serif; }
   .tile { position: absolute; left: 60px; top: 66px; width: 168px; height: 168px; }
-  .text { position: absolute; left: 268px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; }
+  .text { position: absolute; left: 268px; top: 0; bottom: 0; width: 592px; display: flex; flex-direction: column; justify-content: center; }
   h1 { font-size: 42px; line-height: 1.1; font-weight: 600; letter-spacing: -0.8px; color: ${th.ink}; }
   p { margin-top: 16px; font-size: 19px; line-height: 1.45; color: ${th.muted}; font-weight: 400; }
   .felt { position: absolute; right: 0; top: 0; bottom: 0; width: 330px; background: radial-gradient(120% 100% at 40% 40%, #376b55 0%, ${th.felt} 55%, #234a3a 100%); }
@@ -99,8 +99,8 @@ function html(th) {
   .jp { position: absolute; right: 22px; bottom: 16px; font-family: "Zen Old Mincho", serif; font-weight: 700; font-size: 20px; color: #fffef9; opacity: .55; letter-spacing: 2px; }
 </style></head><body>
 <img class="tile" src="${svg(th.tile)}">
-<div class="text"><h1>Games, puzzles and tools for the web.</h1>
-<p>Small open-source packages with no dependencies, each with a demo you can play, in English and Japanese.</p></div>
+<div class="text"><h1>Games, puzzles, words, maps, sports and space for the web.</h1>
+<p>Small open-source packages, most with a demo to try and no dependencies, in English and Japanese.</p></div>
 <div class="felt">${OBJECTS}</div>
 </body></html>`;
 }
