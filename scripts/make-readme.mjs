@@ -3,6 +3,7 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PACKAGES } from "./packages.mjs";
+import "./check-listed.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const gh = "https://github.com/johnmorrisdotca";
