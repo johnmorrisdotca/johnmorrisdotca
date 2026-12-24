@@ -162,11 +162,14 @@ Small open-source packages for the web: games and puzzles, Japanese language too
 
 <p align="center">
 <a href="https://johnmorrisdotca.github.io/michroma-jp/"><img src="cards/michroma-jp.jpg" width="268" alt="Microma JP ミクロマ: A wide display font with Latin and kana. Open the demo."></a>&ensp;
-<a href="https://github.com/johnmorrisdotca/asanova"><img src="cards/asanova.jpg" width="268" alt="Asanova アサノヴァ: Single-case display lettering, Latin and kana. Open its code."></a>&ensp;
-<a href="https://github.com/johnmorrisdotca/kamon-font"><img src="cards/kamon-font.jpg" width="268" alt="Kamon Font 家紋フォント: Japanese family crests as a font. Open its code."></a>
+<a href="https://johnmorrisdotca.github.io/asanova/"><img src="cards/asanova.jpg" width="268" alt="Asanova アサノヴァ: Single-case display lettering, Latin and kana. Open the demo."></a>
+</p>
+<p align="center">
+<a href="https://johnmorrisdotca.github.io/kamon-font/"><img src="cards/kamon-font.jpg" width="268" alt="Kamon Font 家紋フォント: Japanese family crests as a font. Open the demo."></a>&ensp;
+<a href="https://johnmorrisdotca.github.io/moji-editor/"><img src="cards/moji-editor.jpg" width="268" alt="Moji Editor 文字エディター: A glyph editor for fonts drawn from code. Open the demo."></a>
 </p>
 
-<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/michroma-jp">Microma JP</a> · <a href="https://github.com/johnmorrisdotca/asanova">Asanova</a> · <a href="https://github.com/johnmorrisdotca/kamon-font">Kamon Font</a></sub></p>
+<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/michroma-jp">Microma JP</a> · <a href="https://github.com/johnmorrisdotca/asanova">Asanova</a> · <a href="https://github.com/johnmorrisdotca/kamon-font">Kamon Font</a> · <a href="https://github.com/johnmorrisdotca/moji-editor">Moji Editor</a></sub></p>
 
 ## Under the hood
 

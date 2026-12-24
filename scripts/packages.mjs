@@ -333,11 +333,16 @@ export const PACKAGES = [
     </style><div id="s">HORIZON<br>ホライズン<br>わくせい 0123</div>` },
   },
   {
-    slug: "asanova", group: "Fonts", line: "Single-case display lettering, Latin and kana.", name: "Asanova", jp: "アサノヴァ", noDemo: true,
+    slug: "asanova", group: "Fonts", line: "Single-case display lettering, Latin and kana.", name: "Asanova", jp: "アサノヴァ",
     // the Regular block of the package's own weight specimen
-    surface: { opaque: true, selector: "#s", html: `<style>body { margin: 0; } #s { width: 712px; height: 264px; overflow: hidden; border-radius: 14px; } img { display: block; width: 1200px; margin: -142px 0 0 -44px; }</style><div id="s"><img src="${raw}/asanova/v1.0.0/specimens/Asanova-Weights.png"></div>` },
+    surface: { opaque: true, selector: "#s", html: `<style>body { margin: 0; } #s { width: 712px; height: 264px; overflow: hidden; border-radius: 14px; } img { display: block; width: 1200px; margin: -142px 0 0 -44px; }</style><div id="s"><img src="${raw}/asanova/v1.1.0/specimens/Asanova-Weights.png"></div>` },
   },
   {
-    slug: "kamon-font", group: "Fonts", line: "Japanese family crests as a font.", name: "Kamon Font", jp: "家紋フォント", noDemo: true,
+    slug: "kamon-font", group: "Fonts", line: "Japanese family crests as a font.", name: "Kamon Font", jp: "家紋フォント",
     surface: { selector: "#s", html: tiles("kamon-font/main/e2e/demo.spec.ts-snapshots/crest-grid-chromium-linux.png", [[78, 198], [255, 198], [431, 198], [607, 198], [78, 346], [255, 346], [431, 346], [607, 346]], 62, 60, 4, 2) } },
+  {
+    slug: "moji-editor", group: "Fonts", line: "A glyph editor for fonts drawn from code.", name: "Moji Editor", jp: "文字エディター",
+    // the canvas in the editor's own README picture
+    surface: { opaque: true, selector: "#s", html: `<style>body { margin: 0; } #s { width: 848px; height: 460px; overflow: hidden; border-radius: 14px; } img { display: block; width: 1440px; margin: -165px 0 0 -262px; }</style><div id="s"><img src="${raw}/moji-editor/main/docs/images/editor.png"></div>` },
+  },
 ];
