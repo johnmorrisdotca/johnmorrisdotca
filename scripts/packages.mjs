@@ -212,6 +212,14 @@ export const PACKAGES = [
         return { x: b.x, y: b.y, width: (b.width * 2) / 3, height: 205 };
       } } },
   {
+    slug: "kirimoji", group: "Japanese utilities", line: "Japanese text split into words, with readings.", name: "Kirimoji", jp: "切り文字",
+    // the example sentence, cut into words with furigana
+    surface: { width: 760, opaque: true, async clip(page) {
+      const b = await page.locator("#result").boundingBox();
+      return { x: b.x - 14, y: b.y - 8, width: b.width + 26, height: b.height + 16 };
+    } },
+  },
+  {
     slug: "kotoba", group: "Games", line: "Word games in English, French, German and Japanese.", name: "Kotoba", jp: "言葉",
     surface: {
       width: 560,
@@ -326,6 +334,19 @@ export const PACKAGES = [
     surface: { opaque: true, selector: "#s", html: `<style>body { margin: 0; } #s { width: 440px; height: 248px; overflow: hidden; border-radius: 14px; } img { display: block; margin: -50px 0 0 -228px; }</style><div id="s"><img src="https://raw.githubusercontent.com/spxis/rest-in-pieces/main/docs/images/thumbnail.png"></div>` },
   },
   {
+    slug: "ludishtein", group: "Developer tools", line: "Did you mean? The closest word in a long list.", name: "Ludishtein", jp: "ルーディシュタイン", jpSize: 19,
+    // the search field and its answer, without the timing under it
+    surface: { width: 760, opaque: true, async clip(page) {
+      const field = await page.locator("#marks").boundingBox();
+      const words = await page.locator("#suggestions").boundingBox();
+      return { x: field.x - 14, y: field.y - 14, width: field.width + 28, height: words.y + words.height - field.y + 28 };
+    } },
+  },
+  {
+    slug: "korasiku", group: "Developer tools", line: "Many names found in one text, typos too.", name: "Korasiku", jp: "コラシック",
+    surface: { width: 760, selector: "#marks", opaque: true },
+  },
+  {
     slug: "michroma-jp", group: "Fonts", line: "A wide display font with Latin and kana.", name: "Microma JP", jp: "ミクロマ",
     surface: { selector: "#s", html: `<style>
       @font-face { font-family: M; src: url(${raw}/michroma-jp/main/fonts/MicromaJP-Regular.woff2); }
@@ -336,6 +357,10 @@ export const PACKAGES = [
     slug: "asanova", group: "Fonts", line: "Single-case display lettering, Latin and kana.", name: "Asanova", jp: "アサノヴァ",
     // the Regular block of the package's own weight specimen
     surface: { opaque: true, selector: "#s", html: `<style>body { margin: 0; } #s { width: 712px; height: 264px; overflow: hidden; border-radius: 14px; } img { display: block; width: 1200px; margin: -142px 0 0 -44px; }</style><div id="s"><img src="${raw}/asanova/v1.1.0/specimens/Asanova-Weights.png"></div>` },
+  },
+  {
+    slug: "dotastra", group: "Fonts", line: "An alphabet of bars and round dots.", name: "Dotastra", jp: "ドタストラ",
+    surface: { opaque: true, selector: "#s", html: `<style>body { margin: 0; } #s { width: 712px; height: 290px; overflow: hidden; border-radius: 14px; } img { display: block; width: 712px; }</style><div id="s"><img src="${raw}/dotastra/main/docs/images/thumbnail.png"></div>` },
   },
   {
     slug: "kamon-font", group: "Fonts", line: "Japanese family crests as a font.", name: "Kamon Font", jp: "家紋フォント",
