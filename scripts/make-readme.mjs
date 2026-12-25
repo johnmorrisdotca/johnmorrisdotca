@@ -57,7 +57,7 @@ const readme = `<picture>
   <img src="banner/banner-light.png" alt="Open-source packages for the web. Games, Japanese, maps, space, sports, money and fonts." width="100%">
 </picture>
 
-Small open-source packages for the web: games and puzzles, Japanese language tools and family crests, maps, space, sports, money, pictures, developer tools and fonts. Click a picture to open its demo or site; one with no demo opens its code, and an app not yet released has no link. Most packages install from npm as \`@johnmorrisdotca/<name>\` (Kamon Font is not on npm yet). Many have Japanese names, and each README says what its name means. Some of the games are played on [itsutsu.com](https://itsutsu.com).
+Small open-source packages for the web: games and puzzles, Japanese language tools and family crests, maps, space, sports, money, pictures, developer tools and fonts. Click a picture to open its demo or site; one with no demo opens its code, and an app not yet released has no link. Most packages install from npm as \`@johnmorrisdotca/<name>\` (a few of the newest are not there yet). Many have Japanese names, and each README says what its name means. Some of the games are played on [itsutsu.com](https://itsutsu.com).
 
 ${GROUPS.map(section).join("\n")}
 ## Under the hood

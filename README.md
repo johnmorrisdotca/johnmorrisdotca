@@ -5,7 +5,7 @@
   <img src="banner/banner-light.png" alt="Open-source packages for the web. Games, Japanese, maps, space, sports, money and fonts." width="100%">
 </picture>
 
-Small open-source packages for the web: games and puzzles, Japanese language tools and family crests, maps, space, sports, money, pictures, developer tools and fonts. Click a picture to open its demo or site; one with no demo opens its code, and an app not yet released has no link. Most packages install from npm as `@johnmorrisdotca/<name>` (Kamon Font is not on npm yet). Many have Japanese names, and each README says what its name means. Some of the games are played on [itsutsu.com](https://itsutsu.com).
+Small open-source packages for the web: games and puzzles, Japanese language tools and family crests, maps, space, sports, money, pictures, developer tools and fonts. Click a picture to open its demo or site; one with no demo opens its code, and an app not yet released has no link. Most packages install from npm as `@johnmorrisdotca/<name>` (a few of the newest are not there yet). Many have Japanese names, and each README says what its name means. Some of the games are played on [itsutsu.com](https://itsutsu.com).
 
 ## Games
 
@@ -64,14 +64,15 @@ Small open-source packages for the web: games and puzzles, Japanese language too
 
 <p align="center">
 <a href="https://johnmorrisdotca.github.io/jisho/"><img src="cards/jisho.jpg" width="268" alt="Jisho 辞書: Japanese words and kanji, fetched as needed. Open the demo."></a>&ensp;
-<a href="https://johnmorrisdotca.github.io/bushu/"><img src="cards/bushu.jpg" width="268" alt="Bushu 部首: Find a kanji by the parts it is made of. Open the demo."></a>
+<a href="https://johnmorrisdotca.github.io/bushu/"><img src="cards/bushu.jpg" width="268" alt="Bushu 部首: Find a kanji by the parts it is made of. Open the demo."></a>&ensp;
+<a href="https://johnmorrisdotca.github.io/hikidashi/"><img src="cards/hikidashi.jpg" width="268" alt="Hikidashi 引き出し: A drawer of small Japanese text tools. Open the demo."></a>
 </p>
 <p align="center">
-<a href="https://johnmorrisdotca.github.io/hikidashi/"><img src="cards/hikidashi.jpg" width="268" alt="Hikidashi 引き出し: A drawer of small Japanese text tools. Open the demo."></a>&ensp;
-<a href="https://johnmorrisdotca.github.io/nanori/"><img src="cards/nanori.jpg" width="268" alt="Nanori 名乗り: Japanese names for test data and stories. Open the demo."></a>
+<a href="https://johnmorrisdotca.github.io/nanori/"><img src="cards/nanori.jpg" width="268" alt="Nanori 名乗り: Japanese names for test data and stories. Open the demo."></a>&ensp;
+<a href="https://johnmorrisdotca.github.io/kirimoji/"><img src="cards/kirimoji.jpg" width="268" alt="Kirimoji 切り文字: Japanese text split into words, with readings. Open the demo."></a>
 </p>
 
-<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/jisho">Jisho</a> · <a href="https://github.com/johnmorrisdotca/bushu">Bushu</a> · <a href="https://github.com/johnmorrisdotca/hikidashi">Hikidashi</a> · <a href="https://github.com/johnmorrisdotca/nanori">Nanori</a></sub></p>
+<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/jisho">Jisho</a> · <a href="https://github.com/johnmorrisdotca/bushu">Bushu</a> · <a href="https://github.com/johnmorrisdotca/hikidashi">Hikidashi</a> · <a href="https://github.com/johnmorrisdotca/nanori">Nanori</a> · <a href="https://github.com/johnmorrisdotca/kirimoji">Kirimoji</a></sub></p>
 
 ## Japanese design and crests
 
@@ -155,21 +156,26 @@ Small open-source packages for the web: games and puzzles, Japanese language too
 <a href="https://johnmorrisdotca.github.io/sumilabu-client/"><img src="cards/sumilabu-client.jpg" width="268" alt="SumiLabu Client スミラブ・クライアント: A typed client for the SumiLabu ticket board. Open the demo."></a>&ensp;
 <a href="https://spxis.github.io/rest-in-pieces/"><img src="cards/rest-in-pieces.jpg" width="268" alt="REST in Pieces: Fake REST API data, real places, error drills. Open the demo."></a>
 </p>
+<p align="center">
+<a href="https://johnmorrisdotca.github.io/ludishtein/"><img src="cards/ludishtein.jpg" width="268" alt="Ludishtein ルーディシュタイン: Did you mean? The closest word in a long list. Open the demo."></a>&ensp;
+<a href="https://johnmorrisdotca.github.io/korasiku/"><img src="cards/korasiku.jpg" width="268" alt="Korasiku コラシック: Many names found in one text, typos too. Open the demo."></a>
+</p>
 
-<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/sumilabu-client">SumiLabu Client</a> · <a href="https://github.com/spxis/rest-in-pieces">REST in Pieces</a></sub></p>
+<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/sumilabu-client">SumiLabu Client</a> · <a href="https://github.com/spxis/rest-in-pieces">REST in Pieces</a> · <a href="https://github.com/johnmorrisdotca/ludishtein">Ludishtein</a> · <a href="https://github.com/johnmorrisdotca/korasiku">Korasiku</a></sub></p>
 
 ## Fonts
 
 <p align="center">
 <a href="https://johnmorrisdotca.github.io/michroma-jp/"><img src="cards/michroma-jp.jpg" width="268" alt="Microma JP ミクロマ: A wide display font with Latin and kana. Open the demo."></a>&ensp;
-<a href="https://johnmorrisdotca.github.io/asanova/"><img src="cards/asanova.jpg" width="268" alt="Asanova アサノヴァ: Single-case display lettering, Latin and kana. Open the demo."></a>
+<a href="https://johnmorrisdotca.github.io/asanova/"><img src="cards/asanova.jpg" width="268" alt="Asanova アサノヴァ: Single-case display lettering, Latin and kana. Open the demo."></a>&ensp;
+<a href="https://johnmorrisdotca.github.io/dotastra/"><img src="cards/dotastra.jpg" width="268" alt="Dotastra ドタストラ: An alphabet of bars and round dots. Open the demo."></a>
 </p>
 <p align="center">
 <a href="https://johnmorrisdotca.github.io/kamon-font/"><img src="cards/kamon-font.jpg" width="268" alt="Kamon Font 家紋フォント: Japanese family crests as a font. Open the demo."></a>&ensp;
 <a href="https://johnmorrisdotca.github.io/moji-editor/"><img src="cards/moji-editor.jpg" width="268" alt="Moji Editor 文字エディター: A glyph editor for fonts drawn from code. Open the demo."></a>
 </p>
 
-<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/michroma-jp">Microma JP</a> · <a href="https://github.com/johnmorrisdotca/asanova">Asanova</a> · <a href="https://github.com/johnmorrisdotca/kamon-font">Kamon Font</a> · <a href="https://github.com/johnmorrisdotca/moji-editor">Moji Editor</a></sub></p>
+<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/michroma-jp">Microma JP</a> · <a href="https://github.com/johnmorrisdotca/asanova">Asanova</a> · <a href="https://github.com/johnmorrisdotca/dotastra">Dotastra</a> · <a href="https://github.com/johnmorrisdotca/kamon-font">Kamon Font</a> · <a href="https://github.com/johnmorrisdotca/moji-editor">Moji Editor</a></sub></p>
 
 ## Under the hood
 

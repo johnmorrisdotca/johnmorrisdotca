@@ -7,6 +7,7 @@ import { PACKAGES } from "./packages.mjs";
 const LEFT_OUT = {
   ".github": "the community files the packages share",
   johnmorrisdotca: "this page",
+  "johnmorrisdotca.github.io": "the front page of the package sites",
   "hotaru-releases": "downloads only, no code",
   "moji-editor": "only a licence in it so far",
   "spx-stats": "an app, not a package",
