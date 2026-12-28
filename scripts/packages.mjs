@@ -220,6 +220,20 @@ export const PACKAGES = [
     } },
   },
   {
+    slug: "darekana", group: "Japanese utilities", line: "Japanese family names looked up.", name: "Darekana", jp: "誰かな",
+    // one name with its reading
+    url: "https://johnmorrisdotca.github.io/darekana/?name=%E5%BE%B3%E5%B7%9D", home: "https://johnmorrisdotca.github.io/darekana/",
+    surface: { width: 900, selector: "#facts > section, #facts > * > section", opaque: true, css: "#facts section { border: 0 !important; border-radius: 0 !important; }" },
+  },
+  {
+    slug: "dokokana", group: "Japanese utilities", line: "A name found however it is typed.", name: "Dokokana", jp: "どこかな",
+    // the search box with a slip in it, and the people it finds
+    surface: { width: 620, opaque: true, css: "#examples, #examples ~ *:not(:has(#ours)) { display: none !important; }", async clip(page) {
+      const box = await page.locator("#q").boundingBox();
+      return { x: box.x - 8, y: box.y - 8, width: box.width + 16, height: 281 };
+    } },
+  },
+  {
     slug: "kotoba", group: "Games", line: "Word games in English, French, German and Japanese.", name: "Kotoba", jp: "言葉",
     surface: {
       width: 560,
