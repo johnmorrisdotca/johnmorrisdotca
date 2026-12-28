@@ -71,8 +71,12 @@ Small open-source packages for the web: games and puzzles, Japanese language too
 <a href="https://johnmorrisdotca.github.io/nanori/"><img src="cards/nanori.jpg" width="268" alt="Nanori 名乗り: Japanese names for test data and stories. Open the demo."></a>&ensp;
 <a href="https://johnmorrisdotca.github.io/kirimoji/"><img src="cards/kirimoji.jpg" width="268" alt="Kirimoji 切り文字: Japanese text split into words, with readings. Open the demo."></a>
 </p>
+<p align="center">
+<a href="https://johnmorrisdotca.github.io/darekana/?name=%E5%BE%B3%E5%B7%9D"><img src="cards/darekana.jpg" width="268" alt="Darekana 誰かな: Japanese family names looked up. Open the site."></a>&ensp;
+<a href="https://johnmorrisdotca.github.io/dokokana/"><img src="cards/dokokana.jpg" width="268" alt="Dokokana どこかな: A name found however it is typed. Open the demo."></a>
+</p>
 
-<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/jisho">Jisho</a> · <a href="https://github.com/johnmorrisdotca/bushu">Bushu</a> · <a href="https://github.com/johnmorrisdotca/hikidashi">Hikidashi</a> · <a href="https://github.com/johnmorrisdotca/nanori">Nanori</a> · <a href="https://github.com/johnmorrisdotca/kirimoji">Kirimoji</a></sub></p>
+<p align="center"><sub>Code: <a href="https://github.com/johnmorrisdotca/jisho">Jisho</a> · <a href="https://github.com/johnmorrisdotca/bushu">Bushu</a> · <a href="https://github.com/johnmorrisdotca/hikidashi">Hikidashi</a> · <a href="https://github.com/johnmorrisdotca/nanori">Nanori</a> · <a href="https://github.com/johnmorrisdotca/kirimoji">Kirimoji</a> · <a href="https://github.com/johnmorrisdotca/darekana">Darekana</a> · <a href="https://github.com/johnmorrisdotca/dokokana">Dokokana</a></sub></p>
 
 ## Japanese design and crests
 
