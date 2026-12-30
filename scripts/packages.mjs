@@ -320,7 +320,7 @@ export const PACKAGES = [
         await page.getByRole("button", { name: "Falcon Heavy", exact: true }).first().click();
         await page.waitForTimeout(2000);
       } } },
-  { slug: "taisen-brackets", group: "Sports", line: "Knockout brackets for any sport, as SVG.", name: "Taisen Brackets", jp: "対戦", surface: { selector: "#stage" } },
+  { slug: "taisen-brackets", group: "Sports", line: "Knockout brackets for any sport, as SVG.", name: "Taisen Brackets", jp: "対戦", url: "https://johnmorrisdotca.github.io/taisen-brackets/?ex=poster", surface: { selector: "#stage" } },
   { slug: "kyogijo-stadiums", group: "Sports", line: "Fields, rinks, courts and ballparks, to scale.", name: "Kyogijo Stadiums", jp: "競技場", surface: { selector: "#felt" } },
   { slug: "dougu-sports", group: "Sports", line: "Balls, gear, trophies and crests, as SVG.", name: "Dougu Sports", jp: "道具", surface: { selector: "#case", css: "#case { display: flex !important; gap: 0 !important; width: max-content; } #case .case-play { display: none !important; } #case li, #case .case-stage { background: none !important; border: 0 !important; box-shadow: none !important; } #case .case-stage svg { width: 170px !important; height: 170px !important; } #case li { width: 170px !important; }" } },
   { slug: "senshu-jerseys", group: "Sports", line: "Jerseys, caps and helmets, front and back.", name: "Senshu Jerseys", jp: "選手", surface: { selector: "#stage", css: "#stage { background: none !important; border: 0 !important; box-shadow: none !important; }" } },
@@ -332,6 +332,11 @@ export const PACKAGES = [
         return { x: b.x, y: b.y, width: 560, height: 305 };
       } } },
   { slug: "hako-devices", group: "Pictures and UI", line: "Devices as line drawings and in 3D.", name: "Hako Devices", jp: "箱", surface: { selector: "#hero" } },
+  { slug: "tatemono-towers", group: "Pictures and UI", line: "Real towers and buildings, to scale.", name: "Tatemono Towers", jp: "建物", surface: { width: 1280, height: 900, opaque: true, async clip(page) {
+        await page.locator("#tab-line-up").click();
+        await page.waitForTimeout(1000);
+        return { x: 300, y: 372, width: 812, height: 403 };
+      } } },
   { slug: "fuda-cards", group: "Pictures and UI", line: "Card frames with foil, stacks and wear.", name: "Fuda Cards", jp: "札", surface: { selector: "#card" } },
   { slug: "kazoku-ui", group: "Pictures and UI", line: "The interface parts these packages share.", name: "Kazoku UI", jp: "家族", surface: { width: 440, selector: "#controls", opaque: true } },
   {
